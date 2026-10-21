@@ -1,0 +1,6 @@
+{
+  "PYTHONPATH": "/env/python",
+  "USE_TF": null,
+  "USE_FLAX": null,
+  "OMP_NUM_THREADS": null
+}

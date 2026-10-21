@@ -1,0 +1,33 @@
+{
+  "estimated_minutes": 210,
+  "start_ist": "2026-10-17T16:26:00+05:30",
+  "end_ist": "2026-10-17T19:18:20+05:30",
+  "actual_minutes": 172,
+  "stage_minutes": {
+    "setup": 12,
+    "gpu_run": 162,
+    "eval": 85,
+    "writeup": 6
+  },
+  "gpu": "NVIDIA L4",
+  "cu_used": 4.16,
+  "note": "Reconstructed post hoc from Colab session and stage logs because the earlier controller omitted timing.json before the run. 'gpu_run' is session lifetime (provision to stop, 162 min); 'eval' overlaps that window and is not additive. 'writeup' covers local analysis, validation and finalization. Start time is approximate.",
+  "resume_audit_overhead": {
+    "estimated_additional_gpu_minutes_range": [
+      1.7,
+      5
+    ],
+    "gpu": "NVIDIA L4",
+    "estimated_additional_cu_range": [
+      0.04,
+      0.13
+    ],
+    "note": "Duplicate setup session was terminated; no training or evaluation repeated. Original timing above describes completed measured run. See resume_audit_20261017.json."
+  },
+  "resume_check_2": {
+    "time_ist": "2026-10-17T21:37:00+05:30",
+    "gpu_minutes": 0,
+    "cu_used": 0,
+    "note": "Re-invoked; found completed run, no active Colab session; 12,000 predictions revalidated locally; no GPU provisioned."
+  }
+}

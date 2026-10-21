@@ -1,0 +1,37 @@
+Experiment 049 resume audit
+UTC: 2026-10-17T13:47Z
+
+Context: the GPU run had already completed at commit d1aa74b. This resume only
+reconstructed the missing timing.json, added a generated Timing line, validated
+the saved predictions, re-ran analysis/report, checked figures, and committed.
+No training, evaluation, quantization or GPU work was repeated.
+
+Colab session state
+- `colab sessions` lists only b6-095 (an unrelated experiment). Session b6-049 is
+  not present, consistent with results/colab_stop.txt and stopped_utc.txt
+  (2026-10-17T13:38:04Z). No session was launched, resumed or stopped here.
+- b6-095 was not touched.
+
+Validation
+$ /workspace/tools/mlenv/bin/python scripts/validate_results.py
+Validated 12000 predictions across all 20 evaluation cells. Exact train/test article overlaps: 0
+(exit 0)
+
+Analysis reproduced the checked-in numbers exactly (scripts/analyze.py, exit 0):
+- AG BF16 base/FT 70.2%/91.1%, gain +20.9 pp [18.2, 23.7]
+- Q8 70.5%/90.9%, retention 97.6% [93.5, 101.6], INCONCLUSIVE
+- Q4 68.8%/90.6%, retention 104.3% [96.7, 112.3], PROVEN
+- Q3 63.3%/90.4%, retention 129.7% [117.1, 144.1], DISPROVEN
+- NF4 63.5%/90.4%, retention 128.7% [117.8, 141.0], descriptive
+- Overall preregistered verdict: DISPROVEN
+
+Timing provenance
+- results/timing.json did not exist before this resume. It was reconstructed
+  post hoc from results/resources.json, results/stages.jsonl, checkpoint
+  timestamps and the session stop time. It is not preregistered metadata.
+- Session lifetime: 2026-10-17T10:56:00Z to 13:38:04Z = 162 min at 1.54 CU/h
+  = 4.16 CU (NVIDIA L4).
+
+Report regeneration
+$ /workspace/tools/mlenv/bin/python scripts/report.py
+Wrote report, evidence excerpt and SHA256 manifest. (exit 0)

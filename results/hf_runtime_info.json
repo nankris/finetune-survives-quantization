@@ -1,0 +1,4 @@
+{
+  "worker_transformers": "4.57.1",
+  "module": "/content/exp049/hf_runtime/transformers/__init__.py"
+}

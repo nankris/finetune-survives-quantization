@@ -1,0 +1,14 @@
+{
+  "session": "b6-049",
+  "gpu": "NVIDIA L4",
+  "vram_mib": 23034,
+  "provisioned_utc_approx": "2026-10-17T10:56:00Z",
+  "rate_cu_per_hour": 1.54,
+  "initial_account_balance": 150.02,
+  "note": "Account balance shared with another experiment; experiment CU will be estimated from session lifetime times its observed rate, not from shared balance subtraction.",
+  "stopped_utc": "2026-10-17T13:38:04Z",
+  "elapsed_session_hours": 2.701111111111111,
+  "estimated_cu": 4.159711111111111,
+  "session_terminated": true,
+  "cost_method": "Approximate provision-to-stop elapsed hours times observed per-L4 session rate. Not an isolated billing counter."
+}

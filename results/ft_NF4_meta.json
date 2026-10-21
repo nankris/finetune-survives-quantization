@@ -1,0 +1,10 @@
+{
+  "kind": "ft",
+  "precision": "NF4",
+  "runtime": "transformers",
+  "logical_param_bytes": 5962819584,
+  "memory_footprint_bytes": 5962819840,
+  "weight_file_bytes": 6073557711,
+  "bench_128_seconds": 12.50157618522644,
+  "bench_tokens_per_second": 10.238708951856982
+}

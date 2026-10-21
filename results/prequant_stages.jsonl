@@ -1,0 +1,4 @@
+{"stage": ["/usr/bin/python3", "llama.cpp/convert_hf_to_gguf.py", "/root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218", "--outfile", "base.bf16.gguf.tmp", "--outtype", "bf16"], "seconds": 113.60406541824341, "end": 1792237635.2865007}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "base.bf16.gguf", "base.Q8_0.gguf.tmp", "Q8_0", "4"], "seconds": 77.75146842002869, "end": 1792237713.0382805}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "base.bf16.gguf", "base.Q4_K_M.gguf.tmp", "Q4_K_M", "4"], "seconds": 255.08895254135132, "end": 1792237968.1282353}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "base.bf16.gguf", "base.Q3_K_M.gguf.tmp", "Q3_K_M", "4"], "seconds": 123.78112959861755, "end": 1792238091.9096317}

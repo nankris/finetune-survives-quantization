@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-10-17T13:57:32.426189+00:00",
+  "existing_run_resumed": true,
+  "new_model_evaluations": 0,
+  "duplicate_setup_session": {
+    "session": "b6-049",
+    "gpu": "NVIDIA L4",
+    "setup_gpu_log_utc": "2026-10-17T13:54:54Z",
+    "stop_confirmed_utc_approx": "2026-10-17T13:56:35Z",
+    "state": "terminated",
+    "reason": "Provisioned before discovering complete existing results; stopped immediately on discovery. Temporary scripts and protocol change reverted.",
+    "estimated_additional_cu_lower": 0.04,
+    "estimated_additional_cu_upper": 0.13,
+    "cost_note": "Bounds estimated from at least 1.7 and at most approximately 5 minutes at 1.54 CU/hour; not an isolated billing measurement. Original measured-run CU estimate remains 4.16."
+  },
+  "validation": "All 12000 saved predictions pass independent parser, ID, gold-label and metadata checks. Recompute bootstrap and report locally.",
+  "protocol_provenance": "Original fixed rule verified in initial commit 1499002, predating measurement."
+}

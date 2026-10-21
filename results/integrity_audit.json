@@ -1,0 +1,166 @@
+{
+  "base_BF16_ag.jsonl": {
+    "n": 1000,
+    "correct": 702,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": true
+  },
+  "ft_BF16_ag.jsonl": {
+    "n": 1000,
+    "correct": 911,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": true
+  },
+  "base_Q8_0_ag.jsonl": {
+    "n": 1000,
+    "correct": 705,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": false
+  },
+  "ft_Q8_0_ag.jsonl": {
+    "n": 1000,
+    "correct": 909,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": false
+  },
+  "base_Q4_K_M_ag.jsonl": {
+    "n": 1000,
+    "correct": 688,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": false
+  },
+  "ft_Q4_K_M_ag.jsonl": {
+    "n": 1000,
+    "correct": 906,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": false
+  },
+  "base_Q3_K_M_ag.jsonl": {
+    "n": 1000,
+    "correct": 633,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": false
+  },
+  "ft_Q3_K_M_ag.jsonl": {
+    "n": 1000,
+    "correct": 904,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": false
+  },
+  "base_NF4_ag.jsonl": {
+    "n": 1000,
+    "correct": 635,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": true
+  },
+  "ft_NF4_ag.jsonl": {
+    "n": 1000,
+    "correct": 904,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 0,
+    "stop_flag_reliable": true
+  },
+  "base_BF16_gsm.jsonl": {
+    "n": 200,
+    "correct": 154,
+    "invalid": 0,
+    "recorded_truncated": 50,
+    "at_output_cap": 50,
+    "stop_flag_reliable": true
+  },
+  "ft_BF16_gsm.jsonl": {
+    "n": 200,
+    "correct": 182,
+    "invalid": 0,
+    "recorded_truncated": 14,
+    "at_output_cap": 14,
+    "stop_flag_reliable": true
+  },
+  "base_Q8_0_gsm.jsonl": {
+    "n": 200,
+    "correct": 149,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 54,
+    "stop_flag_reliable": false
+  },
+  "ft_Q8_0_gsm.jsonl": {
+    "n": 200,
+    "correct": 178,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 18,
+    "stop_flag_reliable": false
+  },
+  "base_Q4_K_M_gsm.jsonl": {
+    "n": 200,
+    "correct": 159,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 50,
+    "stop_flag_reliable": false
+  },
+  "ft_Q4_K_M_gsm.jsonl": {
+    "n": 200,
+    "correct": 175,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 20,
+    "stop_flag_reliable": false
+  },
+  "base_Q3_K_M_gsm.jsonl": {
+    "n": 200,
+    "correct": 153,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 37,
+    "stop_flag_reliable": false
+  },
+  "ft_Q3_K_M_gsm.jsonl": {
+    "n": 200,
+    "correct": 166,
+    "invalid": 0,
+    "recorded_truncated": 0,
+    "at_output_cap": 16,
+    "stop_flag_reliable": false
+  },
+  "base_NF4_gsm.jsonl": {
+    "n": 200,
+    "correct": 150,
+    "invalid": 0,
+    "recorded_truncated": 58,
+    "at_output_cap": 59,
+    "stop_flag_reliable": true
+  },
+  "ft_NF4_gsm.jsonl": {
+    "n": 200,
+    "correct": 174,
+    "invalid": 0,
+    "recorded_truncated": 21,
+    "at_output_cap": 21,
+    "stop_flag_reliable": true
+  },
+  "exact_train_test_text_overlap": {
+    "n": 0,
+    "test_ids": []
+  }
+}

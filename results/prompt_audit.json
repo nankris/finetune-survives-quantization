@@ -1,0 +1,26 @@
+{
+  "ag": {
+    "n": 1000,
+    "max_prompt_tokens": 223,
+    "prompt_token_percentiles": [
+      99.0,
+      127.0,
+      157.01999999999998
+    ],
+    "output_cap": 4,
+    "over_2048_context": 0
+  },
+  "gsm": {
+    "n": 200,
+    "max_prompt_tokens": 173,
+    "prompt_token_percentiles": [
+      92.0,
+      135.0,
+      153.15999999999985
+    ],
+    "output_cap": 256,
+    "over_2048_context": 0
+  },
+  "training_prompts_needing_truncation": 0,
+  "chat_suffix_example": "in over the reeling  Baltimore Orioles Thursday.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+}

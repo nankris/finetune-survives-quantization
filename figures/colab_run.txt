@@ -1,0 +1,965 @@
+
+### nvidia-smi.txt
+Sat Oct 17 10:57:12 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L4                      Off |   00000000:00:03.0 Off |                    0 |
+| N/A   38C    P8             12W /   72W |       0MiB /  23034MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+
+### resources.json
+{
+  "session": "b6-049",
+  "gpu": "NVIDIA L4",
+  "vram_mib": 23034,
+  "provisioned_utc_approx": "2026-10-17T10:56:00Z",
+  "rate_cu_per_hour": 1.54,
+  "initial_account_balance": 150.02,
+  "note": "Account balance shared with another experiment; experiment CU will be estimated from session lifetime times its observed rate, not from shared balance subtraction.",
+  "stopped_utc": "2026-10-17T13:38:04Z",
+  "elapsed_session_hours": 2.701111111111111,
+  "estimated_cu": 4.159711111111111,
+  "session_terminated": true,
+  "cost_method": "Approximate provision-to-stop elapsed hours times observed per-L4 session rate. Not an isolated billing counter."
+}
+
+### colab_stop.txt
+[colab] Stopping session 'b6-049'...
+[colab] Session terminated.
+
+
+### stopped_utc.txt
+2026-10-17T13:38:04Z
+
+
+### stages.jsonl
+{"stage": ["flock", "data.lock", "/usr/bin/python3", "worker.py", "data"], "seconds": 0.07285404205322266, "end": 1792235489.403188}
+{"stage": ["flock", "train.lock", "/usr/bin/python3", "worker.py", "train"], "seconds": 3363.3073818683624, "end": 1792238852.7106946}
+{"stage": ["flock", "merge.lock", "/usr/bin/python3", "worker.py", "merge"], "seconds": 123.42188334465027, "end": 1792238976.1327264}
+{"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "base", "BF16"], "seconds": 669.6960039138794, "end": 1792239645.8288615}
+{"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "base", "NF4"], "seconds": 735.0263483524323, "end": 1792240380.855339}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "base", "Q8_0"], "seconds": 437.646546125412, "end": 1792240818.5022435}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "base", "Q4_K_M"], "seconds": 345.8170049190521, "end": 1792241164.319419}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "base", "Q3_K_M"], "seconds": 293.9636378288269, "end": 1792241458.2832186}
+{"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "ft", "BF16"], "seconds": 634.6528322696686, "end": 1792242092.9361923}
+{"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "ft", "NF4"], "seconds": 730.6403617858887, "end": 1792242823.576687}
+{"stage": ["/usr/bin/python3", "llama.cpp/convert_hf_to_gguf.py", "/content/exp049/merged", "--outfile", "ft.bf16.gguf.tmp", "--outtype", "bf16"], "seconds": 100.29222583770752, "end": 1792242923.873908}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "ft.bf16.gguf", "ft.Q8_0.gguf.tmp", "Q8_0"], "seconds": 75.15170860290527, "end": 1792242999.0258176}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "ft", "Q8_0"], "seconds": 384.1687421798706, "end": 1792243383.1947198}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "ft.bf16.gguf", "ft.Q4_K_M.gguf.tmp", "Q4_K_M"], "seconds": 167.1395354270935, "end": 1792243550.334436}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "ft", "Q4_K_M"], "seconds": 296.47031235694885, "end": 1792243846.8049107}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "ft.bf16.gguf", "ft.Q3_K_M.gguf.tmp", "Q3_K_M"], "seconds": 99.25440168380737, "end": 1792243946.059657}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "ft", "Q3_K_M"], "seconds": 263.54722595214844, "end": 1792244209.607042}
+
+
+### training.json
+{
+  "seconds": 3923.509939432144,
+  "metrics": {
+    "train_runtime": 3922.1281,
+    "train_samples_per_second": 2.04,
+    "train_steps_per_second": 0.064,
+    "total_flos": 4.096779241347072e+16,
+    "train_loss": 0.16907998096942903,
+    "epoch": 1.0
+  },
+  "history": [
+    {
+      "loss": 0.8878,
+      "grad_norm": 5.2656660079956055,
+      "learning_rate": 0.0001,
+      "epoch": 0.02,
+      "step": 5
+    },
+    {
+      "loss": 0.2902,
+      "grad_norm": 0.9083623290061951,
+      "learning_rate": 0.0001999915737775817,
+      "epoch": 0.04,
+      "step": 10
+    },
+    {
+      "loss": 0.3113,
+      "grad_norm": 0.8501891493797302,
+      "learning_rate": 0.00019969680506871137,
+      "epoch": 0.06,
+      "step": 15
+    },
+    {
+      "loss": 0.1837,
+      "grad_norm": 2.450975179672241,
+      "learning_rate": 0.0001989821441880933,
+      "epoch": 0.08,
+      "step": 20
+    },
+    {
+      "loss": 0.2407,
+      "grad_norm": 0.8834348917007446,
+      "learning_rate": 0.00019785060106677818,
+      "epoch": 0.1,
+      "step": 25
+    },
+    {
+      "loss": 0.1867,
+      "grad_norm": 0.5300053954124451,
+      "learning_rate": 0.00019630694141514464,
+      "epoch": 0.12,
+      "step": 30
+    },
+    {
+      "loss": 0.1722,
+      "grad_norm": 0.5814009308815002,
+      "learning_rate": 0.0001943576666511982,
+      "epoch": 0.14,
+      "step": 35
+    },
+    {
+      "loss": 0.1927,
+      "grad_norm": 0.6568732261657715,
+      "learning_rate": 0.0001920109865186052,
+      "epoch": 0.16,
+      "step": 40
+    },
+    {
+      "loss": 0.2164,
+      "grad_norm": 0.7021639943122864,
+      "learning_rate": 0.0001892767845097864,
+      "epoch": 0.18,
+      "step": 45
+    },
+    {
+      "loss": 0.1447,
+      "grad_norm": 0.9205910563468933,
+      "learning_rate": 0.0001861665762396974,
+      "epoch": 0.2,
+      "step": 50
+    },
+    {
+      "loss": 0.1746,
+      "grad_norm": 0.9294800162315369,
+      "learning_rate": 0.0001826934609456129,
+      "epoch": 0.22,
+      "step": 55
+    },
+    {
+      "loss": 0.1855,
+      "grad_norm": 0.37098199129104614,
+      "learning_rate": 0.00017887206631718203,
+      "epoch": 0.24,
+      "step": 60
+    },
+    {
+      "loss": 0.2012,
+      "grad_norm": 0.4678489863872528,
+      "learning_rate": 0.00017471848688911464,
+      "epoch": 0.26,
+      "step": 65
+    },
+    {
+      "loss": 0.1796,
+      "grad_norm": 1.1567329168319702,
+      "learning_rate": 0.00017025021625596853,
+      "epoch": 0.28,
+      "step": 70
+    },
+    {
+      "loss": 0.1576,
+      "grad_norm": 0.40505465865135193,
+      "learning_rate": 0.00016548607339452853,
+      "epoch": 0.3,
+      "step": 75
+    },
+    {
+      "loss": 0.2084,
+      "grad_norm": 0.6022027730941772,
+      "learning_rate": 0.00016044612340408466,
+      "epoch": 0.32,
+      "step": 80
+    },
+    {
+      "loss": 0.1588,
+      "grad_norm": 1.0089350938796997,
+      "learning_rate": 0.00015515159299842707,
+      "epoch": 0.34,
+      "step": 85
+    },
+    {
+      "loss": 0.167,
+      "grad_norm": 0.7689658999443054,
+      "learning_rate": 0.00014962478110547918,
+      "epoch": 0.36,
+      "step": 90
+    },
+    {
+      "loss": 0.1569,
+      "grad_norm": 0.7137379050254822,
+      "learning_rate": 0.0001438889649510956,
+      "epoch": 0.38,
+      "step": 95
+    },
+    {
+      "loss": 0.189,
+      "grad_norm": 0.5302907824516296,
+      "learning_rate": 0.0001379683020225714,
+      "epoch": 0.4,
+      "step": 100
+    },
+    {
+      "loss": 0.132,
+      "grad_norm": 0.3679136037826538,
+      "learning_rate": 0.00013188772832476188,
+      "epoch": 0.42,
+      "step": 105
+    },
+    {
+      "loss": 0.07,
+      "grad_norm": 0.6709083914756775,
+      "learning_rate": 0.00012567285335732633,
+      "epoch": 0.44,
+      "step": 110
+    },
+    {
+      "loss": 0.1815,
+      "grad_norm": 1.0643024444580078,
+      "learning_rate": 0.00011934985225541998,
+      "epoch": 0.46,
+      "step": 115
+    },
+    {
+      "loss": 0.1871,
+      "grad_norm": 0.5016725063323975,
+      "learning_rate": 0.00011294535554810354,
+      "epoch": 0.48,
+      "step": 120
+    },
+    {
+      "loss": 0.1109,
+      "grad_norm": 0.31888526678085327,
+      "learning_rate": 0.0001064863369987743,
+      "epoch": 0.5,
+      "step": 125
+    },
+    {
+      "loss": 0.1399,
+      "grad_norm": 0.45774248242378235,
+      "learning_rate": 0.0001,
+      "epoch": 0.52,
+      "step": 130
+    },
+    {
+      "loss": 0.1466,
+      "grad_norm": 0.3481332063674927,
+      "learning_rate": 9.35136630012257e-05,
+      "epoch": 0.54,
+      "step": 135
+    },
+    {
+      "loss": 0.135,
+      "grad_norm": 0.6455566883087158,
+      "learning_rate": 8.705464445189647e-05,
+      "epoch": 0.56,
+      "step": 140
+    },
+    {
+      "loss": 0.1063,
+      "grad_norm": 0.3632757067680359,
+      "learning_rate": 8.065014774458003e-05,
+      "epoch": 0.58,
+      "step": 145
+    },
+    {
+      "loss": 0.1367,
+      "grad_norm": 0.8890410661697388,
+      "learning_rate": 7.432714664267373e-05,
+      "epoch": 0.6,
+      "step": 150
+    },
+    {
+      "loss": 0.1701,
+      "grad_norm": 1.2674047946929932,
+      "learning_rate": 6.811227167523815e-05,
+      "epoch": 0.62,
+      "step": 155
+    },
+    {
+      "loss": 0.1434,
+      "grad_norm": 0.41254425048828125,
+      "learning_rate": 6.203169797742861e-05,
+      "epoch": 0.64,
+      "step": 160
+    },
+    {
+      "loss": 0.1043,
+      "grad_norm": 0.34431973099708557,
+      "learning_rate": 5.611103504890444e-05,
+      "epoch": 0.66,
+      "step": 165
+    },
+    {
+      "loss": 0.0801,
+      "grad_norm": 0.3625892400741577,
+      "learning_rate": 5.0375218894520834e-05,
+      "epoch": 0.68,
+      "step": 170
+    },
+    {
+      "loss": 0.107,
+      "grad_norm": 0.48916444182395935,
+      "learning_rate": 4.484840700157295e-05,
+      "epoch": 0.7,
+      "step": 175
+    },
+    {
+      "loss": 0.1423,
+      "grad_norm": 0.3300071954727173,
+      "learning_rate": 3.9553876595915375e-05,
+      "epoch": 0.72,
+      "step": 180
+    },
+    {
+      "loss": 0.1151,
+      "grad_norm": 0.48876479268074036,
+      "learning_rate": 3.45139266054715e-05,
+      "epoch": 0.74,
+      "step": 185
+    },
+    {
+      "loss": 0.1215,
+      "grad_norm": 0.46557363867759705,
+      "learning_rate": 2.974978374403147e-05,
+      "epoch": 0.76,
+      "step": 190
+    },
+    {
+      "loss": 0.0933,
+      "grad_norm": 0.2774447798728943,
+      "learning_rate": 2.528151311088537e-05,
+      "epoch": 0.78,
+      "step": 195
+    },
+    {
+      "loss": 0.1365,
+      "grad_norm": 0.2694210112094879,
+      "learning_rate": 2.112793368281799e-05,
+      "epoch": 0.8,
+      "step": 200
+    },
+    {
+      "loss": 0.1128,
+      "grad_norm": 0.5699183344841003,
+      "learning_rate": 1.730653905438714e-05,
+      "epoch": 0.82,
+      "step": 205
+    },
+    {
+      "loss": 0.1006,
+      "grad_norm": 0.5945212244987488,
+      "learning_rate": 1.3833423760302611e-05,
+      "epoch": 0.84,
+      "step": 210
+    },
+    {
+      "loss": 0.1429,
+      "grad_norm": 0.3854970932006836,
+      "learning_rate": 1.0723215490213634e-05,
+      "epoch": 0.86,
+      "step": 215
+    },
+    {
+      "loss": 0.1232,
+      "grad_norm": 0.37042367458343506,
+      "learning_rate": 7.989013481394814e-06,
+      "epoch": 0.88,
+      "step": 220
+    },
+    {
+      "loss": 0.1482,
+      "grad_norm": 0.46512049436569214,
+      "learning_rate": 5.6423333488018095e-06,
+      "epoch": 0.9,
+      "step": 225
+    },
+    {
+      "loss": 0.1495,
+      "grad_norm": 0.5403575301170349,
+      "learning_rate": 3.693058584855369e-06,
+      "epoch": 0.92,
+      "step": 230
+    },
+    {
+      "loss": 0.1758,
+      "grad_norm": 0.3204668462276459,
+      "learning_rate": 2.1493989332218468e-06,
+      "epoch": 0.94,
+      "step": 235
+    },
+    {
+      "loss": 0.1312,
+      "grad_norm": 0.5467512607574463,
+      "learning_rate": 1.0178558119067315e-06,
+      "epoch": 0.96,
+      "step": 240
+    },
+    {
+      "loss": 0.11,
+      "grad_norm": 0.28908073902130127,
+      "learning_rate": 3.0319493128866396e-07,
+      "epoch": 0.98,
+      "step": 245
+    },
+    {
+      "loss": 0.0952,
+      "grad_norm": 0.37987011671066284,
+      "learning_rate": 8.426222418311814e-09,
+      "epoch": 1.0,
+      "step": 250
+    },
+    {
+      "train_runtime": 3922.1281,
+      "train_samples_per_second": 2.04,
+      "train_steps_per_second": 0.064,
+      "total_flos": 4.096779241347072e+16,
+      "train_loss": 0.16907998096942903,
+      "epoch": 1.0,
+      "step": 250
+    }
+  ],
+  "train_n": 8000,
+  "trainable_parameters": [
+    43646976,
+    8234382336
+  ],
+  "max_seq": 384
+}
+
+### llama-revision.txt
+83f9389419ef93117d1444f87adfcd9f03ec0509
+
+
+### train.log
+DATA and MODEL READY b968826d9c46dd6066d109eabc6255188de91218
+trainable params: 43,646,976 || all params: 8,234,382,336 || trainable%: 0.5301
+100%|██████████| 250/250 [1:05:21<00:00, 15.15s/it]
+100%|██████████| 250/250 [1:05:21<00:00, 15.15s/it]
+{'train_runtime': 3922.1281, 'train_samples_per_second': 2.04, 'train_steps_per_second': 0.064, 'train_loss': 0.16907998096942903, 'epoch': 1.0}
+100%|██████████| 250/250 [1:05:22<00:00, 15.15s/it]
+100%|██████████| 250/250 [1:05:22<00:00, 15.69s/it]
+
+### run.log
+2026-10-17T11:11:29Z STAGE ['flock', 'data.lock', '/usr/bin/python3', 'worker.py', 'data']
+2026-10-17T11:11:29Z STAGE ['flock', 'train.lock', '/usr/bin/python3', 'worker.py', 'train']
+2026-10-17T12:07:32Z STAGE ['flock', 'merge.lock', '/usr/bin/python3', 'worker.py', 'merge']
+2026-10-17T12:09:36Z STAGE ['flock', 'hf.lock', '/usr/bin/python3', 'worker.py', 'hf', 'base', 'BF16']
+EVAL base BF16 ag 8/1000 seconds=0.459
+EVAL base BF16 ag 16/1000 seconds=0.428
+EVAL base BF16 ag 24/1000 seconds=0.386
+EVAL base BF16 ag 32/1000 seconds=0.434
+EVAL base BF16 ag 40/1000 seconds=0.393
+EVAL base BF16 ag 48/1000 seconds=0.435
+EVAL base BF16 ag 56/1000 seconds=0.392
+EVAL base BF16 ag 64/1000 seconds=0.342
+EVAL base BF16 ag 72/1000 seconds=0.436
+EVAL base BF16 ag 80/1000 seconds=0.440
+EVAL base BF16 ag 88/1000 seconds=0.465
+EVAL base BF16 ag 96/1000 seconds=0.387
+EVAL base BF16 ag 104/1000 seconds=0.613
+EVAL base BF16 ag 112/1000 seconds=0.462
+EVAL base BF16 ag 120/1000 seconds=0.343
+EVAL base BF16 ag 128/1000 seconds=0.392
+EVAL base BF16 ag 136/1000 seconds=0.395
+EVAL base BF16 ag 144/1000 seconds=0.347
+EVAL base BF16 ag 152/1000 seconds=0.466
+EVAL base BF16 ag 160/1000 seconds=0.609
+EVAL base BF16 ag 168/1000 seconds=0.504
+EVAL base BF16 ag 176/1000 seconds=0.338
+EVAL base BF16 ag 184/1000 seconds=0.390
+EVAL base BF16 ag 192/1000 seconds=0.469
+EVAL base BF16 ag 200/1000 seconds=0.384
+EVAL base BF16 ag 208/1000 seconds=0.387
+EVAL base BF16 ag 216/1000 seconds=0.432
+EVAL base BF16 ag 224/1000 seconds=0.345
+EVAL base BF16 ag 232/1000 seconds=0.388
+EVAL base BF16 ag 240/1000 seconds=0.343
+EVAL base BF16 ag 248/1000 seconds=0.385
+EVAL base BF16 ag 256/1000 seconds=0.389
+EVAL base BF16 ag 264/1000 seconds=0.467
+EVAL base BF16 ag 272/1000 seconds=0.461
+EVAL base BF16 ag 280/1000 seconds=0.384
+EVAL base BF16 ag 288/1000 seconds=0.381
+EVAL base BF16 ag 296/1000 seconds=0.348
+EVAL base BF16 ag 304/1000 seconds=0.348
+EVAL base BF16 ag 312/1000 seconds=0.388
+EVAL base BF16 ag 320/1000 seconds=0.523
+EVAL base BF16 ag 328/1000 seconds=0.399
+EVAL base BF16 ag 336/1000 seconds=0.457
+EVAL base BF16 ag 344/1000 seconds=0.475
+EVAL base BF16 ag 352/1000 seconds=0.435
+EVAL base BF16 ag 360/1000 seconds=0.387
+EVAL base BF16 ag 368/1000 seconds=0.394
+EVAL base BF16 ag 376/1000 seconds=0.439
+EVAL base BF16 ag 384/1000 seconds=0.382
+EVAL base BF16 ag 392/1000 seconds=0.385
+EVAL base BF16 ag 400/1000 seconds=0.404
+EVAL base BF16 ag 408/1000 seconds=0.436
+EVAL base BF16 ag 416/1000 seconds=0.383
+EVAL base BF16 ag 424/1000 seconds=0.393
+EVAL base BF16 ag 432/1000 seconds=0.401
+EVAL base BF16 ag 440/1000 seconds=0.442
+EVAL base BF16 ag 448/1000 seconds=0.348
+EVAL base BF16 ag 456/1000 seconds=0.385
+EVAL base BF16 ag 464/1000 seconds=0.388
+EVAL base BF16 ag 472/1000 seconds=0.429
+EVAL base BF16 ag 480/1000 seconds=0.388
+EVAL base BF16 ag 488/1000 seconds=0.387
+EVAL base BF16 ag 496/1000 seconds=0.340
+EVAL base BF16 ag 504/1000 seconds=0.385
+EVAL base BF16 ag 512/1000 seconds=0.400
+EVAL base BF16 ag 520/1000 seconds=0.397
+EVAL base BF16 ag 528/1000 seconds=0.398
+EVAL base BF16 ag 536/1000 seconds=0.348
+EVAL base BF16 ag 544/1000 seconds=0.387
+EVAL base BF16 ag 552/1000 seconds=0.393
+EVAL base BF16 ag 560/1000 seconds=0.606
+EVAL base BF16 ag 568/1000 seconds=0.382
+EVAL base BF16 ag 576/1000 seconds=0.434
+EVAL base BF16 ag 584/1000 seconds=0.440
+EVAL base BF16 ag 592/1000 seconds=0.394
+EVAL base BF16 ag 600/1000 seconds=0.393
+EVAL base BF16 ag 608/1000 seconds=0.351
+EVAL base BF16 ag 616/1000 seconds=0.353
+EVAL base BF16 ag 624/1000 seconds=0.395
+EVAL base BF16 ag 632/1000 seconds=0.430
+EVAL base BF16 ag 640/1000 seconds=0.384
+EVAL base BF16 ag 648/1000 seconds=0.388
+EVAL base BF16 ag 656/1000 seconds=0.399
+EVAL base BF16 ag 664/1000 seconds=0.473
+EVAL base BF16 ag 672/1000 seconds=0.384
+EVAL base BF16 ag 680/1000 seconds=0.512
+EVAL base BF16 ag 688/1000 seconds=0.477
+EVAL base BF16 ag 696/1000 seconds=0.392
+EVAL base BF16 ag 704/1000 seconds=0.468
+EVAL base BF16 ag 712/1000 seconds=0.387
+EVAL base BF16 ag 720/1000 seconds=0.395
+EVAL base BF16 ag 728/1000 seconds=0.404
+EVAL base BF16 ag 736/1000 seconds=0.391
+EVAL base BF16 ag 744/1000 seconds=0.644
+EVAL base BF16 ag 752/1000 seconds=0.439
+EVAL base BF16 ag 760/1000 seconds=0.519
+EVAL base BF16 ag 768/1000 seconds=0.478
+EVAL base BF16 ag 776/1000 seconds=0.476
+EVAL base BF16 ag 784/1000 seconds=0.342
+EVAL base BF16 ag 792/1000 seconds=0.393
+EVAL base BF16 ag 800/1000 seconds=0.352
+EVAL base BF16 ag 808/1000 seconds=0.346
+EVAL base BF16 ag 816/1000 seconds=0.466
+EVAL base BF16 ag 824/1000 seconds=0.399
+EVAL base BF16 ag 832/1000 seconds=0.396
+EVAL base BF16 ag 840/1000 seconds=0.355
+EVAL base BF16 ag 848/1000 seconds=0.396
+EVAL base BF16 ag 856/1000 seconds=0.519
+EVAL base BF16 ag 864/1000 seconds=0.392
+EVAL base BF16 ag 872/1000 seconds=0.348
+EVAL base BF16 ag 880/1000 seconds=0.476
+EVAL base BF16 ag 888/1000 seconds=0.350
+EVAL base BF16 ag 896/1000 seconds=0.477
+EVAL base BF16 ag 904/1000 seconds=0.385
+EVAL base BF16 ag 912/1000 seconds=0.395
+EVAL base BF16 ag 920/1000 seconds=0.474
+EVAL base BF16 ag 928/1000 seconds=0.394
+EVAL base BF16 ag 936/1000 seconds=0.342
+EVAL base BF16 ag 944/1000 seconds=0.360
+EVAL base BF16 ag 952/1000 seconds=0.391
+EVAL base BF16 ag 960/1000 seconds=0.387
+EVAL base BF16 ag 968/1000 seconds=0.356
+EVAL base BF16 ag 976/1000 seconds=0.355
+EVAL base BF16 ag 984/1000 seconds=0.346
+EVAL base BF16 ag 992/1000 seconds=0.396
+EVAL base BF16 ag 1000/1000 seconds=0.400
+EVAL base BF16 gsm 8/200 seconds=22.189
+EVAL base BF16 gsm 16/200 seconds=22.283
+EVAL base BF16 gsm 24/200 seconds=22.672
+EVAL base BF16 gsm 32/200 seconds=22.074
+EVAL base BF16 gsm 40/200 seconds=22.111
+EVAL base BF16 gsm 48/200 seconds=17.598
+EVAL base BF16 gsm 56/200 seconds=22.296
+EVAL base BF16 gsm 64/200 seconds=22.312
+EVAL base BF16 gsm 72/200 seconds=21.879
+EVAL base BF16 gsm 80/200 seconds=22.189
+EVAL base BF16 gsm 88/200 seconds=22.259
+EVAL base BF16 gsm 96/200 seconds=22.448
+EVAL base BF16 gsm 104/200 seconds=22.509
+EVAL base BF16 gsm 112/200 seconds=17.684
+EVAL base BF16 gsm 120/200 seconds=22.346
+EVAL base BF16 gsm 128/200 seconds=22.799
+EVAL base BF16 gsm 136/200 seconds=22.001
+EVAL base BF16 gsm 144/200 seconds=21.922
+EVAL base BF16 gsm 152/200 seconds=22.226
+EVAL base BF16 gsm 160/200 seconds=19.698
+EVAL base BF16 gsm 168/200 seconds=22.559
+EVAL base BF16 gsm 176/200 seconds=22.252
+EVAL base BF16 gsm 184/200 seconds=22.116
+EVAL base BF16 gsm 192/200 seconds=22.116
+EVAL base BF16 gsm 200/200 seconds=22.595
+2026-10-17T12:20:45Z STAGE ['flock', 'hf.lock', '/usr/bin/python3', 'worker.py', 'hf', 'base', 'NF4']
+EVAL base NF4 ag 16/1000 seconds=0.958
+EVAL base NF4 ag 32/1000 seconds=0.933
+EVAL base NF4 ag 48/1000 seconds=0.942
+EVAL base NF4 ag 64/1000 seconds=0.863
+EVAL base NF4 ag 80/1000 seconds=0.940
+EVAL base NF4 ag 96/1000 seconds=1.024
+EVAL base NF4 ag 112/1000 seconds=1.386
+EVAL base NF4 ag 128/1000 seconds=0.863
+EVAL base NF4 ag 144/1000 seconds=0.858
+EVAL base NF4 ag 160/1000 seconds=1.025
+EVAL base NF4 ag 176/1000 seconds=1.098
+EVAL base NF4 ag 192/1000 seconds=1.064
+EVAL base NF4 ag 208/1000 seconds=0.826
+EVAL base NF4 ag 224/1000 seconds=0.931
+EVAL base NF4 ag 240/1000 seconds=0.819
+EVAL base NF4 ag 256/1000 seconds=0.828
+EVAL base NF4 ag 272/1000 seconds=1.032
+EVAL base NF4 ag 288/1000 seconds=0.825
+EVAL base NF4 ag 304/1000 seconds=0.771
+EVAL base NF4 ag 320/1000 seconds=1.183
+EVAL base NF4 ag 336/1000 seconds=1.015
+EVAL base NF4 ag 352/1000 seconds=1.085
+EVAL base NF4 ag 368/1000 seconds=0.868
+EVAL base NF4 ag 384/1000 seconds=0.927
+EVAL base NF4 ag 400/1000 seconds=0.879
+EVAL base NF4 ag 416/1000 seconds=0.932
+EVAL base NF4 ag 432/1000 seconds=0.870
+EVAL base NF4 ag 448/1000 seconds=0.978
+EVAL base NF4 ag 464/1000 seconds=0.831
+EVAL base NF4 ag 480/1000 seconds=0.927
+EVAL base NF4 ag 496/1000 seconds=0.832
+EVAL base NF4 ag 512/1000 seconds=0.881
+EVAL base NF4 ag 528/1000 seconds=0.885
+EVAL base NF4 ag 544/1000 seconds=0.836
+EVAL base NF4 ag 560/1000 seconds=1.356
+EVAL base NF4 ag 576/1000 seconds=0.960
+EVAL base NF4 ag 592/1000 seconds=0.937
+EVAL base NF4 ag 608/1000 seconds=0.881
+EVAL base NF4 ag 624/1000 seconds=0.878
+EVAL base NF4 ag 640/1000 seconds=0.937
+EVAL base NF4 ag 656/1000 seconds=0.886
+EVAL base NF4 ag 672/1000 seconds=1.077
+EVAL base NF4 ag 688/1000 seconds=1.118
+EVAL base NF4 ag 704/1000 seconds=1.043
+EVAL base NF4 ag 720/1000 seconds=0.844
+EVAL base NF4 ag 736/1000 seconds=0.884
+EVAL base NF4 ag 752/1000 seconds=1.473
+EVAL base NF4 ag 768/1000 seconds=1.149
+EVAL base NF4 ag 784/1000 seconds=1.057
+EVAL base NF4 ag 800/1000 seconds=0.861
+EVAL base NF4 ag 816/1000 seconds=1.033
+EVAL base NF4 ag 832/1000 seconds=0.897
+EVAL base NF4 ag 848/1000 seconds=0.875
+EVAL base NF4 ag 864/1000 seconds=1.152
+EVAL base NF4 ag 880/1000 seconds=1.092
+EVAL base NF4 ag 896/1000 seconds=1.112
+EVAL base NF4 ag 912/1000 seconds=0.886
+EVAL base NF4 ag 928/1000 seconds=1.055
+EVAL base NF4 ag 944/1000 seconds=0.800
+EVAL base NF4 ag 960/1000 seconds=0.837
+EVAL base NF4 ag 976/1000 seconds=0.804
+EVAL base NF4 ag 992/1000 seconds=0.870
+EVAL base NF4 ag 1000/1000 seconds=0.559
+EVAL base NF4 gsm 16/200 seconds=43.467
+EVAL base NF4 gsm 32/200 seconds=44.785
+EVAL base NF4 gsm 48/200 seconds=42.898
+EVAL base NF4 gsm 64/200 seconds=43.452
+EVAL base NF4 gsm 80/200 seconds=43.117
+EVAL base NF4 gsm 96/200 seconds=43.893
+EVAL base NF4 gsm 112/200 seconds=44.078
+EVAL base NF4 gsm 128/200 seconds=44.895
+EVAL base NF4 gsm 144/200 seconds=42.306
+EVAL base NF4 gsm 160/200 seconds=43.407
+EVAL base NF4 gsm 176/200 seconds=44.117
+EVAL base NF4 gsm 192/200 seconds=42.775
+EVAL base NF4 gsm 200/200 seconds=38.437
+2026-10-17T12:33:00Z STAGE ['flock', 'gguf.lock', '/usr/bin/python3', 'worker.py', 'gguf', 'base', 'Q8_0']
+EVAL base Q8_0 ag 32/1000 seconds=2.786
+EVAL base Q8_0 ag 64/1000 seconds=2.781
+EVAL base Q8_0 ag 96/1000 seconds=2.862
+EVAL base Q8_0 ag 128/1000 seconds=2.842
+EVAL base Q8_0 ag 160/1000 seconds=2.803
+EVAL base Q8_0 ag
+...
+conds=0.394
+EVAL ft BF16 ag 912/1000 seconds=0.402
+EVAL ft BF16 ag 920/1000 seconds=0.481
+EVAL ft BF16 ag 928/1000 seconds=0.399
+EVAL ft BF16 ag 936/1000 seconds=0.356
+EVAL ft BF16 ag 944/1000 seconds=0.365
+EVAL ft BF16 ag 952/1000 seconds=0.391
+EVAL ft BF16 ag 960/1000 seconds=0.397
+EVAL ft BF16 ag 968/1000 seconds=0.362
+EVAL ft BF16 ag 976/1000 seconds=0.356
+EVAL ft BF16 ag 984/1000 seconds=0.362
+EVAL ft BF16 ag 992/1000 seconds=0.405
+EVAL ft BF16 ag 1000/1000 seconds=0.396
+EVAL ft BF16 gsm 8/200 seconds=22.350
+EVAL ft BF16 gsm 16/200 seconds=22.408
+EVAL ft BF16 gsm 24/200 seconds=19.462
+EVAL ft BF16 gsm 32/200 seconds=19.472
+EVAL ft BF16 gsm 40/200 seconds=21.270
+EVAL ft BF16 gsm 48/200 seconds=13.138
+EVAL ft BF16 gsm 56/200 seconds=19.938
+EVAL ft BF16 gsm 64/200 seconds=19.925
+EVAL ft BF16 gsm 72/200 seconds=15.866
+EVAL ft BF16 gsm 80/200 seconds=22.261
+EVAL ft BF16 gsm 88/200 seconds=21.408
+EVAL ft BF16 gsm 96/200 seconds=22.538
+EVAL ft BF16 gsm 104/200 seconds=22.583
+EVAL ft BF16 gsm 112/200 seconds=16.146
+EVAL ft BF16 gsm 120/200 seconds=22.383
+EVAL ft BF16 gsm 128/200 seconds=21.445
+EVAL ft BF16 gsm 136/200 seconds=21.994
+EVAL ft BF16 gsm 144/200 seconds=21.942
+EVAL ft BF16 gsm 152/200 seconds=22.271
+EVAL ft BF16 gsm 160/200 seconds=21.256
+EVAL ft BF16 gsm 168/200 seconds=22.577
+EVAL ft BF16 gsm 176/200 seconds=20.026
+EVAL ft BF16 gsm 184/200 seconds=22.194
+EVAL ft BF16 gsm 192/200 seconds=19.208
+EVAL ft BF16 gsm 200/200 seconds=19.253
+2026-10-17T13:01:32Z STAGE ['flock', 'hf.lock', '/usr/bin/python3', 'worker.py', 'hf', 'ft', 'NF4']
+EVAL ft NF4 ag 16/1000 seconds=0.979
+EVAL ft NF4 ag 32/1000 seconds=0.927
+EVAL ft NF4 ag 48/1000 seconds=0.933
+EVAL ft NF4 ag 64/1000 seconds=0.862
+EVAL ft NF4 ag 80/1000 seconds=0.936
+EVAL ft NF4 ag 96/1000 seconds=1.025
+EVAL ft NF4 ag 112/1000 seconds=1.382
+EVAL ft NF4 ag 128/1000 seconds=0.861
+EVAL ft NF4 ag 144/1000 seconds=0.859
+EVAL ft NF4 ag 160/1000 seconds=1.026
+EVAL ft NF4 ag 176/1000 seconds=1.095
+EVAL ft NF4 ag 192/1000 seconds=1.061
+EVAL ft NF4 ag 208/1000 seconds=0.830
+EVAL ft NF4 ag 224/1000 seconds=0.926
+EVAL ft NF4 ag 240/1000 seconds=0.823
+EVAL ft NF4 ag 256/1000 seconds=0.823
+EVAL ft NF4 ag 272/1000 seconds=1.034
+EVAL ft NF4 ag 288/1000 seconds=0.824
+EVAL ft NF4 ag 304/1000 seconds=0.767
+EVAL ft NF4 ag 320/1000 seconds=1.185
+EVAL ft NF4 ag 336/1000 seconds=1.010
+EVAL ft NF4 ag 352/1000 seconds=1.086
+EVAL ft NF4 ag 368/1000 seconds=0.867
+EVAL ft NF4 ag 384/1000 seconds=0.924
+EVAL ft NF4 ag 400/1000 seconds=0.873
+EVAL ft NF4 ag 416/1000 seconds=0.929
+EVAL ft NF4 ag 432/1000 seconds=0.866
+EVAL ft NF4 ag 448/1000 seconds=0.971
+EVAL ft NF4 ag 464/1000 seconds=0.830
+EVAL ft NF4 ag 480/1000 seconds=0.923
+EVAL ft NF4 ag 496/1000 seconds=0.835
+EVAL ft NF4 ag 512/1000 seconds=0.875
+EVAL ft NF4 ag 528/1000 seconds=0.885
+EVAL ft NF4 ag 544/1000 seconds=0.831
+EVAL ft NF4 ag 560/1000 seconds=1.355
+EVAL ft NF4 ag 576/1000 seconds=0.959
+EVAL ft NF4 ag 592/1000 seconds=0.931
+EVAL ft NF4 ag 608/1000 seconds=0.871
+EVAL ft NF4 ag 624/1000 seconds=0.874
+EVAL ft NF4 ag 640/1000 seconds=0.933
+EVAL ft NF4 ag 656/1000 seconds=0.882
+EVAL ft NF4 ag 672/1000 seconds=1.072
+EVAL ft NF4 ag 688/1000 seconds=1.112
+EVAL ft NF4 ag 704/1000 seconds=1.030
+EVAL ft NF4 ag 720/1000 seconds=0.831
+EVAL ft NF4 ag 736/1000 seconds=0.876
+EVAL ft NF4 ag 752/1000 seconds=1.464
+EVAL ft NF4 ag 768/1000 seconds=1.135
+EVAL ft NF4 ag 784/1000 seconds=1.040
+EVAL ft NF4 ag 800/1000 seconds=0.849
+EVAL ft NF4 ag 816/1000 seconds=1.020
+EVAL ft NF4 ag 832/1000 seconds=0.877
+EVAL ft NF4 ag 848/1000 seconds=0.869
+EVAL ft NF4 ag 864/1000 seconds=1.141
+EVAL ft NF4 ag 880/1000 seconds=1.089
+EVAL ft NF4 ag 896/1000 seconds=1.101
+EVAL ft NF4 ag 912/1000 seconds=0.880
+EVAL ft NF4 ag 928/1000 seconds=1.037
+EVAL ft NF4 ag 944/1000 seconds=0.792
+EVAL ft NF4 ag 960/1000 seconds=0.837
+EVAL ft NF4 ag 976/1000 seconds=0.793
+EVAL ft NF4 ag 992/1000 seconds=0.851
+EVAL ft NF4 ag 1000/1000 seconds=0.558
+EVAL ft NF4 gsm 16/200 seconds=43.394
+EVAL ft NF4 gsm 32/200 seconds=44.388
+EVAL ft NF4 gsm 48/200 seconds=33.408
+EVAL ft NF4 gsm 64/200 seconds=43.513
+EVAL ft NF4 gsm 80/200 seconds=43.239
+EVAL ft NF4 gsm 96/200 seconds=43.885
+EVAL ft NF4 gsm 112/200 seconds=44.082
+EVAL ft NF4 gsm 128/200 seconds=44.933
+EVAL ft NF4 gsm 144/200 seconds=42.339
+EVAL ft NF4 gsm 160/200 seconds=43.405
+EVAL ft NF4 gsm 176/200 seconds=44.149
+EVAL ft NF4 gsm 192/200 seconds=42.809
+EVAL ft NF4 gsm 200/200 seconds=35.935
+2026-10-17T13:13:43Z STAGE ['/usr/bin/python3', 'llama.cpp/convert_hf_to_gguf.py', '/content/exp049/merged', '--outfile', 'ft.bf16.gguf.tmp', '--outtype', 'bf16']
+2026-10-17T13:15:23Z STAGE ['llama.cpp/build/bin/llama-quantize', 'ft.bf16.gguf', 'ft.Q8_0.gguf.tmp', 'Q8_0']
+2026-10-17T13:16:39Z STAGE ['flock', 'gguf.lock', '/usr/bin/python3', 'worker.py', 'gguf', 'ft', 'Q8_0']
+EVAL ft Q8_0 ag 32/1000 seconds=2.676
+EVAL ft Q8_0 ag 64/1000 seconds=2.772
+EVAL ft Q8_0 ag 96/1000 seconds=2.858
+EVAL ft Q8_0 ag 128/1000 seconds=2.835
+EVAL ft Q8_0 ag 160/1000 seconds=2.834
+EVAL ft Q8_0 ag 192/1000 seconds=2.783
+EVAL ft Q8_0 ag 224/1000 seconds=2.849
+EVAL ft Q8_0 ag 256/1000 seconds=2.786
+EVAL ft Q8_0 ag 288/1000 seconds=2.789
+EVAL ft Q8_0 ag 320/1000 seconds=2.814
+EVAL ft Q8_0 ag 352/1000 seconds=2.876
+EVAL ft Q8_0 ag 384/1000 seconds=2.826
+EVAL ft Q8_0 ag 416/1000 seconds=2.785
+EVAL ft Q8_0 ag 448/1000 seconds=2.793
+EVAL ft Q8_0 ag 480/1000 seconds=2.844
+EVAL ft Q8_0 ag 512/1000 seconds=2.829
+EVAL ft Q8_0 ag 544/1000 seconds=2.756
+EVAL ft Q8_0 ag 576/1000 seconds=2.812
+EVAL ft Q8_0 ag 608/1000 seconds=2.864
+EVAL ft Q8_0 ag 640/1000 seconds=2.832
+EVAL ft Q8_0 ag 672/1000 seconds=2.894
+EVAL ft Q8_0 ag 704/1000 seconds=2.782
+EVAL ft Q8_0 ag 736/1000 seconds=2.796
+EVAL ft Q8_0 ag 768/1000 seconds=2.764
+EVAL ft Q8_0 ag 800/1000 seconds=2.711
+EVAL ft Q8_0 ag 832/1000 seconds=2.814
+EVAL ft Q8_0 ag 864/1000 seconds=2.774
+EVAL ft Q8_0 ag 896/1000 seconds=2.738
+EVAL ft Q8_0 ag 928/1000 seconds=2.633
+EVAL ft Q8_0 ag 960/1000 seconds=2.630
+EVAL ft Q8_0 ag 992/1000 seconds=2.504
+EVAL ft Q8_0 ag 1000/1000 seconds=0.695
+EVAL ft Q8_0 gsm 32/200 seconds=37.326
+EVAL ft Q8_0 gsm 64/200 seconds=41.394
+EVAL ft Q8_0 gsm 96/200 seconds=42.101
+EVAL ft Q8_0 gsm 128/200 seconds=41.401
+EVAL ft Q8_0 gsm 160/200 seconds=36.442
+EVAL ft Q8_0 gsm 192/200 seconds=39.340
+EVAL ft Q8_0 gsm 200/200 seconds=13.992
+2026-10-17T13:23:03Z STAGE ['llama.cpp/build/bin/llama-quantize', 'ft.bf16.gguf', 'ft.Q4_K_M.gguf.tmp', 'Q4_K_M']
+2026-10-17T13:25:50Z STAGE ['flock', 'gguf.lock', '/usr/bin/python3', 'worker.py', 'gguf', 'ft', 'Q4_K_M']
+EVAL ft Q4_K_M ag 32/1000 seconds=2.346
+EVAL ft Q4_K_M ag 64/1000 seconds=2.377
+EVAL ft Q4_K_M ag 96/1000 seconds=2.435
+EVAL ft Q4_K_M ag 128/1000 seconds=2.401
+EVAL ft Q4_K_M ag 160/1000 seconds=2.411
+EVAL ft Q4_K_M ag 192/1000 seconds=2.360
+EVAL ft Q4_K_M ag 224/1000 seconds=2.383
+EVAL ft Q4_K_M ag 256/1000 seconds=2.362
+EVAL ft Q4_K_M ag 288/1000 seconds=2.354
+EVAL ft Q4_K_M ag 320/1000 seconds=2.356
+EVAL ft Q4_K_M ag 352/1000 seconds=2.439
+EVAL ft Q4_K_M ag 384/1000 seconds=2.420
+EVAL ft Q4_K_M ag 416/1000 seconds=2.361
+EVAL ft Q4_K_M ag 448/1000 seconds=2.350
+EVAL ft Q4_K_M ag 480/1000 seconds=2.405
+EVAL ft Q4_K_M ag 512/1000 seconds=2.408
+EVAL ft Q4_K_M ag 544/1000 seconds=2.351
+EVAL ft Q4_K_M ag 576/1000 seconds=2.425
+EVAL ft Q4_K_M ag 608/1000 seconds=2.424
+EVAL ft Q4_K_M ag 640/1000 seconds=2.381
+EVAL ft Q4_K_M ag 672/1000 seconds=2.422
+EVAL ft Q4_K_M ag 704/1000 seconds=2.402
+EVAL ft Q4_K_M ag 736/1000 seconds=2.322
+EVAL ft Q4_K_M ag 768/1000 seconds=2.417
+EVAL ft Q4_K_M ag 800/1000 seconds=2.332
+EVAL ft Q4_K_M ag 832/1000 seconds=2.343
+EVAL ft Q4_K_M ag 864/1000 seconds=2.323
+EVAL ft Q4_K_M ag 896/1000 seconds=2.365
+EVAL ft Q4_K_M ag 928/1000 seconds=2.179
+EVAL ft Q4_K_M ag 960/1000 seconds=2.217
+EVAL ft Q4_K_M ag 992/1000 seconds=2.243
+EVAL ft Q4_K_M ag 1000/1000 seconds=0.594
+EVAL ft Q4_K_M gsm 32/200 seconds=27.469
+EVAL ft Q4_K_M gsm 64/200 seconds=29.331
+EVAL ft Q4_K_M gsm 96/200 seconds=33.472
+EVAL ft Q4_K_M gsm 128/200 seconds=36.786
+EVAL ft Q4_K_M gsm 160/200 seconds=29.759
+EVAL ft Q4_K_M gsm 192/200 seconds=29.049
+EVAL ft Q4_K_M gsm 200/200 seconds=9.034
+2026-10-17T13:30:46Z STAGE ['llama.cpp/build/bin/llama-quantize', 'ft.bf16.gguf', 'ft.Q3_K_M.gguf.tmp', 'Q3_K_M']
+2026-10-17T13:32:26Z STAGE ['flock', 'gguf.lock', '/usr/bin/python3', 'worker.py', 'gguf', 'ft', 'Q3_K_M']
+EVAL ft Q3_K_M ag 32/1000 seconds=2.320
+EVAL ft Q3_K_M ag 64/1000 seconds=2.379
+EVAL ft Q3_K_M ag 96/1000 seconds=2.436
+EVAL ft Q3_K_M ag 128/1000 seconds=2.437
+EVAL ft Q3_K_M ag 160/1000 seconds=2.430
+EVAL ft Q3_K_M ag 192/1000 seconds=2.379
+EVAL ft Q3_K_M ag 224/1000 seconds=2.418
+EVAL ft Q3_K_M ag 256/1000 seconds=2.380
+EVAL ft Q3_K_M ag 288/1000 seconds=2.402
+EVAL ft Q3_K_M ag 320/1000 seconds=2.349
+EVAL ft Q3_K_M ag 352/1000 seconds=2.420
+EVAL ft Q3_K_M ag 384/1000 seconds=2.402
+EVAL ft Q3_K_M ag 416/1000 seconds=2.413
+EVAL ft Q3_K_M ag 448/1000 seconds=2.399
+EVAL ft Q3_K_M ag 480/1000 seconds=2.442
+EVAL ft Q3_K_M ag 512/1000 seconds=2.381
+EVAL ft Q3_K_M ag 544/1000 seconds=2.342
+EVAL ft Q3_K_M ag 576/1000 seconds=2.446
+EVAL ft Q3_K_M ag 608/1000 seconds=2.396
+EVAL ft Q3_K_M ag 640/1000 seconds=2.405
+EVAL ft Q3_K_M ag 672/1000 seconds=2.453
+EVAL ft Q3_K_M ag 704/1000 seconds=2.447
+EVAL ft Q3_K_M ag 736/1000 seconds=2.312
+EVAL ft Q3_K_M ag 768/1000 seconds=2.415
+EVAL ft Q3_K_M ag 800/1000 seconds=2.325
+EVAL ft Q3_K_M ag 832/1000 seconds=2.381
+EVAL ft Q3_K_M ag 864/1000 seconds=2.330
+EVAL ft Q3_K_M ag 896/1000 seconds=2.262
+EVAL ft Q3_K_M ag 928/1000 seconds=2.256
+EVAL ft Q3_K_M ag 960/1000 seconds=2.212
+EVAL ft Q3_K_M ag 992/1000 seconds=2.209
+EVAL ft Q3_K_M ag 1000/1000 seconds=0.592
+EVAL ft Q3_K_M gsm 32/200 seconds=21.440
+EVAL ft Q3_K_M gsm 64/200 seconds=21.937
+EVAL ft Q3_K_M gsm 96/200 seconds=28.092
+EVAL ft Q3_K_M gsm 128/200 seconds=28.971
+EVAL ft Q3_K_M gsm 160/200 seconds=29.252
+EVAL ft Q3_K_M gsm 192/200 seconds=26.210
+EVAL ft Q3_K_M gsm 200/200 seconds=7.077
+
+### resume_stop_excerpt.txt
+Resume audit terminal excerpts, 2026-10-17 UTC
+
+$ colab stop -s b6-049
+[colab] Stopping session 'b6-049'...
+[colab] Session terminated.
+
+$ colab usage
+Current balance: 142.14 compute units
+Usage rate: 1.54/hr
+Active assignments: 1
+
+$ colab sessions
+[b6-095] gpu-l4-s-kkb-ass1a1-2mbb5arkxosme | Hardware: L4 | Shape: Standard | Variant: GPU
+
+Only unrelated b6-095 remains; no action was taken on it.
+Account balance is shared and is not used to estimate experiment-specific CU.
+
+$ /workspace/tools/mlenv/bin/python scripts/validate_results.py
+Validated 12000 predictions across all 20 evaluation cells. Exact train/test article overlaps: 0
+
+$ /workspace/tools/mlenv/bin/python scripts/analyze.py
+Overall verdict: DISPROVEN. Analysis reproduced original saved statistics exactly.

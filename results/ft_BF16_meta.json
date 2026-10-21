@@ -1,0 +1,10 @@
+{
+  "kind": "ft",
+  "precision": "BF16",
+  "runtime": "transformers",
+  "logical_param_bytes": 16381470720,
+  "memory_footprint_bytes": 16381470976,
+  "weight_file_bytes": 16381516776,
+  "bench_128_seconds": 8.623614072799683,
+  "bench_tokens_per_second": 14.84296478476853
+}

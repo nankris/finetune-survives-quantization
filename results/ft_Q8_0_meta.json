@@ -1,0 +1,19 @@
+{
+  "kind": "ft",
+  "precision": "Q8_0",
+  "runtime": "llama.cpp",
+  "weight_file_bytes": 8709518272,
+  "bench_128_seconds": 4.374352693557739,
+  "bench_tokens_per_second": 29.26147226045811,
+  "bench_timings": {
+    "cache_n": 0,
+    "prompt_n": 49,
+    "prompt_ms": 48.942,
+    "prompt_per_token_ms": 0.9988163265306123,
+    "prompt_per_second": 1001.1850762126599,
+    "predicted_n": 128,
+    "predicted_ms": 4322.523,
+    "predicted_per_token_ms": 34.035614173228346,
+    "predicted_per_second": 29.380988834530203
+  }
+}

@@ -1,0 +1,22 @@
+Resume audit terminal excerpts, 2026-10-17 UTC
+
+$ colab stop -s b6-049
+[colab] Stopping session 'b6-049'...
+[colab] Session terminated.
+
+$ colab usage
+Current balance: 142.14 compute units
+Usage rate: 1.54/hr
+Active assignments: 1
+
+$ colab sessions
+[b6-095] gpu-l4-s-kkb-ass1a1-2mbb5arkxosme | Hardware: L4 | Shape: Standard | Variant: GPU
+
+Only unrelated b6-095 remains; no action was taken on it.
+Account balance is shared and is not used to estimate experiment-specific CU.
+
+$ /workspace/tools/mlenv/bin/python scripts/validate_results.py
+Validated 12000 predictions across all 20 evaluation cells. Exact train/test article overlaps: 0
+
+$ /workspace/tools/mlenv/bin/python scripts/analyze.py
+Overall verdict: DISPROVEN. Analysis reproduced original saved statistics exactly.

@@ -1,0 +1,9 @@
+{
+  "items": 1200,
+  "token_id_mismatches": [],
+  "base_token_ids_sha256": "6a27671c0faf9c59ddad2ac4bc96ebfd8599b91288c2c050fc1b1f020e9562c8",
+  "base_class": "Qwen2TokenizerFast",
+  "merged_class": "Qwen2TokenizerFast",
+  "base_vocab_size": 151669,
+  "merged_vocab_size": 151669
+}

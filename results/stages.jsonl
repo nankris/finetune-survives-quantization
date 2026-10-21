@@ -1,0 +1,17 @@
+{"stage": ["flock", "data.lock", "/usr/bin/python3", "worker.py", "data"], "seconds": 0.07285404205322266, "end": 1792235489.403188}
+{"stage": ["flock", "train.lock", "/usr/bin/python3", "worker.py", "train"], "seconds": 3363.3073818683624, "end": 1792238852.7106946}
+{"stage": ["flock", "merge.lock", "/usr/bin/python3", "worker.py", "merge"], "seconds": 123.42188334465027, "end": 1792238976.1327264}
+{"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "base", "BF16"], "seconds": 669.6960039138794, "end": 1792239645.8288615}
+{"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "base", "NF4"], "seconds": 735.0263483524323, "end": 1792240380.855339}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "base", "Q8_0"], "seconds": 437.646546125412, "end": 1792240818.5022435}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "base", "Q4_K_M"], "seconds": 345.8170049190521, "end": 1792241164.319419}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "base", "Q3_K_M"], "seconds": 293.9636378288269, "end": 1792241458.2832186}
+{"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "ft", "BF16"], "seconds": 634.6528322696686, "end": 1792242092.9361923}
+{"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "ft", "NF4"], "seconds": 730.6403617858887, "end": 1792242823.576687}
+{"stage": ["/usr/bin/python3", "llama.cpp/convert_hf_to_gguf.py", "/content/exp049/merged", "--outfile", "ft.bf16.gguf.tmp", "--outtype", "bf16"], "seconds": 100.29222583770752, "end": 1792242923.873908}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "ft.bf16.gguf", "ft.Q8_0.gguf.tmp", "Q8_0"], "seconds": 75.15170860290527, "end": 1792242999.0258176}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "ft", "Q8_0"], "seconds": 384.1687421798706, "end": 1792243383.1947198}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "ft.bf16.gguf", "ft.Q4_K_M.gguf.tmp", "Q4_K_M"], "seconds": 167.1395354270935, "end": 1792243550.334436}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "ft", "Q4_K_M"], "seconds": 296.47031235694885, "end": 1792243846.8049107}
+{"stage": ["llama.cpp/build/bin/llama-quantize", "ft.bf16.gguf", "ft.Q3_K_M.gguf.tmp", "Q3_K_M"], "seconds": 99.25440168380737, "end": 1792243946.059657}
+{"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "ft", "Q3_K_M"], "seconds": 263.54722595214844, "end": 1792244209.607042}
