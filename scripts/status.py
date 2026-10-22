@@ -1,6 +1,6 @@
 """Short remote status check, suitable for colab exec -f scripts/status.py."""
 import pathlib,subprocess,json,time
-r=pathlib.Path('/content/exp049')
+r=pathlib.Path('/content/finetune-quantization')
 print(time.strftime('%Y-%m-%d %H:%M:%S UTC',time.gmtime()))
 for name in ['run.log']:
     p=r/name

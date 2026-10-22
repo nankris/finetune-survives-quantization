@@ -2,7 +2,7 @@
 import os,json,pathlib,hashlib,sys
 os.environ['USE_TF']='0';os.environ['USE_FLAX']='0'
 from transformers import AutoTokenizer
-r=pathlib.Path('/content/exp049');paths=json.loads((r/'results/paths.json').read_text())
+r=pathlib.Path('/content/finetune-quantization');paths=json.loads((r/'results/paths.json').read_text())
 sys.path.insert(0,str(r))
 from worker import chat
 a=AutoTokenizer.from_pretrained(paths['base']);b=AutoTokenizer.from_pretrained(paths['ft'])

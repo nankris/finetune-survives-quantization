@@ -1,6 +1,6 @@
 # At Q4, my fine-tune kept 104% of its gain
 
-**Experiment 049 · Tech in General · Verdict: DISPROVEN for the full preregistered hypothesis.**
+**Tech in General · Verdict: DISPROVEN for the full preregistered hypothesis.**
 
 The headline estimate is **104%** retained at Q4_K_M, with a paired-bootstrap 95% confidence interval of [96.7, 112.3]%.
 

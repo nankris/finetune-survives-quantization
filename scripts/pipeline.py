@@ -1,6 +1,6 @@
 """Resumable controller; every expensive stage runs in an isolated child."""
 import os,sys,json,subprocess,time,pathlib
-R=pathlib.Path('/content/exp049'); os.chdir(R)
+R=pathlib.Path('/content/finetune-quantization'); os.chdir(R)
 def run(args):
     print(time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'STAGE',args,flush=True)
     t=time.time(); subprocess.run(args,check=True)

@@ -1,4 +1,4 @@
-# Experiment 049: Does a fine-tune survive quantization?
+# Does a fine-tune survive quantization?
 
 Question: How much of an AG News fine-tune's accuracy improvement survives weight quantization of Qwen/Qwen3-8B?
 
@@ -13,18 +13,19 @@ Question: How much of an AG News fine-tune's accuracy improvement survives weigh
 - Sizes: actual GGUF file bytes, BF16 weight bytes, and NF4 logical resident parameter storage (not equivalent to a packaged file). Throughput: measured generated tokens / evaluation wall time, including prompt processing, excluding model load; also report a common 128-token decoding benchmark. Runtime differences prevent attributing speed differences solely to precision.
 
 ## Execution and reproducibility
-Run only in this folder and Colab session b6-049. All long remote work is detached, checkpointed and resumable. Local raw results are copied frequently. No paid APIs. Target budget ~8 CU; L4 initially; A100 only if L4 too slow. Actual hardware, versions, revisions, timing, resource use and any deviations will be appended after execution. GPU session is stopped when work finishes or fails.
+I used detached, checkpointed Colab jobs and copied raw results locally throughout the run. No paid APIs were used. The GPU session was stopped after completion.
 
 Implementation clarification before evaluation: long training prompts retain the final 12 chat-template tokens when truncated, so the assistant header remains intact. NF4 will also be serialized locally on the VM; its reported size will be the actual safetensors weight-shard bytes including quantization state (logical resident parameter bytes are saved separately).
 
 Primary software/data references: [Qwen3-8B model card](https://huggingface.co/Qwen/Qwen3-8B), [AG News](https://huggingface.co/datasets/fancyzhx/ag_news), [GSM8K](https://huggingface.co/datasets/openai/gsm8k), [llama.cpp CUDA build instructions](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md).
 
-## Resume after sandbox reboot
-1. `source /workspace/tools/setup.sh`; `colab sessions` (inspect only `b6-049`).
-2. `timeout -k 5s 40s colab exec -s b6-049 --timeout 25 -f scripts/status.py` checks remote logs and item counts. Long work is detached under `/content/exp049`; the controller is `pipeline.py`, with a separate early `worker.py train` protected by `flock train.lock` while CUDA builds. Do not start another training process if that lock is held.
-3. `bash scripts/sync.sh` downloads the atomic archive produced every 45 seconds by the detached `snapshotter.py` and copies all raw results/logs locally. The snapshot may lag live progress by 45 seconds. A dropped CLI connection does not imply the detached job failed. Use short, sequential CLI calls (occasional websocket cleanup hangs are bounded with `timeout`).
-4. If no remote controller/build is running and the run stopped with an error, fix it, upload changed scripts, then launch `python -u pipeline.py` with `subprocess.Popen(..., stdout=log, stderr=STDOUT, start_new_session=True)` in `/content/exp049`. Completed stages and item IDs are skipped; training resumes the newest checkpoint. Do not rerun setup while existing GPU work is running.
-5. After `results/COMPLETE`, sync, run `scripts/validate_results.py`, `scripts/analyze.py`, `scripts/report.py` with `/workspace/tools/mlenv/bin/python`; collect final session rate/time, stop `b6-049`, and update cost metadata/report. Keep session alive while unfinished work remains.
+## Resuming an interrupted run
+The scripts use the Colab session name `finetune-quantization` and remote directory `/content/finetune-quantization`. Run local commands from this repository with the Colab CLI configured.
+
+1. `bash scripts/check.sh` checks remote logs and item counts.
+2. `bash scripts/sync.sh` retrieves the atomic snapshot produced every 45 seconds. A dropped connection does not imply that the detached job failed.
+3. The remote `pipeline.py` skips completed stages and item IDs; training resumes the newest checkpoint. Check for a running controller and the `train.lock` lock before restarting to avoid duplicate training.
+4. After `results/COMPLETE`, sync and run `python scripts/validate_results.py`, `python scripts/analyze.py`, and `python scripts/report.py` locally. These use saved results without a GPU.
 
 ## Software provenance clarification
 The bootstrap requested Transformers 4.57.1; installing llama.cpp conversion requirements resolved the global environment to 4.57.6 (recorded in `results/pip-freeze.txt` and a fresh subprocess probe in `results/current_python_runtime.json`). `results/hf_runtime_info.json` is an isolated 4.57.1 import probe, not evidence that the controller used that isolated directory. No per-stage package dump was captured for the already-running training process. The final global environment and exact remote scripts are preserved.
@@ -32,12 +33,12 @@ The bootstrap requested Transformers 4.57.1; installing llama.cpp conversion req
 Measurement deviation: the installed llama.cpp completion API returns `stop_type`, not the legacy `stopped_limit` boolean used by the worker. Original GGUF `truncated` flags therefore defaulted to false. `results/gguf_response_schema_probe.json` demonstrates the schema. The published cap table counts completions with exactly 256 generated tokens for every runtime, including any natural EOS exactly at that boundary; it does not claim exact historical GGUF truncation counts. Classification accuracy, extracted math answers, sizes and retention calculations are unaffected.
 
 ## Completed execution
-All 12,000 predictions (1,000 AG News + 200 GSM8K, base and merged fine-tuned at five precisions) passed `scripts/validate_results.py`. No exact train/test article overlaps. GPU: NVIDIA L4 (23,034 MiB); session `b6-049` terminated at 2026-10-17T13:38:04Z. Estimated use: 4.16 CU over 2.70 hours at 1.54 CU/hour. Start time is approximate, and the account is shared, so this is a lifetime-based estimate rather than an isolated billing measurement.
+All 12,000 predictions (1,000 AG News + 200 GSM8K, base and merged fine-tuned at five precisions) passed `scripts/validate_results.py`. No exact train/test article overlaps. GPU: NVIDIA L4 (23,034 MiB); session `finetune-quantization` terminated at 2026-10-17T13:38:04Z. Estimated use: 4.16 CU over 2.70 hours at 1.54 CU/hour. Start time is approximate, and the account is shared, so this is a lifetime-based estimate rather than an isolated billing measurement.
 
 Overall fixed-rule verdict: **DISPROVEN**. Q4 retained 104.3% of the AG News gain (95% CI 96.7–112.3%). Q8 is inconclusive at the 95% threshold; Q4 clears it; Q3 contradicts the predicted >20% loss. See `writeup.md`, `results/analysis.json` and `figures/table.png`.
 
 Timing: estimated 210 min vs actual 172 min (setup 12, GPU run 162, eval 85 overlapping the GPU run, writeup 6); NVIDIA L4; 4.16 CU. Reconstructed post hoc from session and stage logs; `results/timing.json` was omitted by the earlier controller before the run.
 
-Regenerate locally: `/workspace/tools/mlenv/bin/python scripts/validate_results.py`, then `scripts/analyze.py`, then `scripts/report.py` with the same interpreter. No GPU is needed for analysis. All long GPU work was detached on the Colab VM, and survived control-channel disconnections. Only the named session was stopped.
+Regenerate locally: `python scripts/validate_results.py`, then `scripts/analyze.py`, then `scripts/report.py` with the same interpreter. No GPU is needed for analysis. All long GPU work was detached on the Colab VM, and survived control-channel disconnections.
 
 Resume audit on 17 October: all 12,000 existing predictions were independently revalidated and the 10,000-draw bootstrap analysis reproduced exactly. The original protocol was verified in initial commit `1499002`. A duplicate L4 setup session was mistakenly provisioned before the completed local artifacts were discovered, then terminated; no model measurements were repeated. This added approximately 0.04–0.13 CU, giving approximately 4.20–4.29 CU including overhead. The 172-minute timing and 4.16-CU estimate above describe the original measured run. See `results/resume_audit_20261017.json`; the original protocol and predictions are preserved.

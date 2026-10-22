@@ -73,5 +73,5 @@ for (row,col),cell in tab.get_celld().items():
     cell.set_edgecolor('white')
     if row==0:cell.set_facecolor('#20364c');cell.set_text_props(color='white',weight='bold')
     else:cell.set_facecolor('#eaf6f2' if row==3 else ('#f1f4f7' if row%2 else '#ffffff'))
-ax.set_title('Experiment 049 · Fine-tuning Qwen3-8B, then quantizing',fontsize=19,pad=20);fig.text(.02,.03,'AG News n=1,000 · 10,000 paired bootstrap draws · Gain in percentage points · Verdicts use preregistered thresholds.',fontsize=10);fig.tight_layout(rect=[0,.06,1,1]);fig.savefig(F/'table.png',bbox_inches='tight');plt.close(fig)
+ax.set_title('Fine-tuning Qwen3-8B, then quantizing',fontsize=19,pad=20);fig.text(.02,.03,'AG News n=1,000 · 10,000 paired bootstrap draws · Gain in percentage points · Verdicts use preregistered thresholds.',fontsize=10);fig.tight_layout(rect=[0,.06,1,1]);fig.savefig(F/'table.png',bbox_inches='tight');plt.close(fig)
 print(json.dumps({'overall':overall,'ag':ag,'gsm':gsm},indent=2))

@@ -1,6 +1,6 @@
 """Short CPU-only audit, executed on the experiment's Colab VM."""
 import sys,pathlib,json
-sys.path.insert(0,'/content/exp049')
+sys.path.insert(0,'/content/finetune-quantization')
 from worker import chat,ROOT,RESULTS,save
 from transformers import AutoTokenizer
 import numpy as np

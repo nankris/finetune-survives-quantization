@@ -1,7 +1,7 @@
 import os,sys,json,time,pathlib,re,random,subprocess,gc
 os.environ['USE_TF']='0'
 os.environ['USE_FLAX']='0'
-ROOT=pathlib.Path('/content/exp049');os.chdir(ROOT)
+ROOT=pathlib.Path('/content/finetune-quantization');os.chdir(ROOT)
 RESULTS=ROOT/'results';RESULTS.mkdir(exist_ok=True)
 SEED=49
 MODEL='Qwen/Qwen3-8B'

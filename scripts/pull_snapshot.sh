@@ -2,8 +2,8 @@
 # Download the atomic archive produced by the detached VM snapshotter.
 set -euo pipefail
 source /workspace/tools/setup.sh
-cd /workspace/work/tig/049-finetune-survives-quantization
-timeout -k 5s 45s colab download -s b6-049 /content/exp049/results.tar.gz results/snapshot.tar.gz
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+timeout -k 5s 45s colab download -s finetune-quantization /content/finetune-quantization/results.tar.gz results/snapshot.tar.gz
 tar -tzf results/snapshot.tar.gz >/dev/null
 tar -xzf results/snapshot.tar.gz
 rm results/snapshot.tar.gz

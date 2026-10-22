@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd /content/exp049
+cd /content/finetune-quantization
 nvidia-smi > results/nvidia-smi.txt
 python -m pip install -q 'transformers==4.57.1' 'peft==0.17.1' 'accelerate==1.10.1' 'bitsandbytes==0.48.1' datasets sentencepiece matplotlib pandas requests
 if [ ! -d llama.cpp ]; then git clone --depth 1 https://github.com/ggml-org/llama.cpp.git; fi

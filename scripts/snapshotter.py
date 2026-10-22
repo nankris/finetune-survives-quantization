@@ -1,6 +1,6 @@
 """Detached, atomic result snapshots; downloads need no notebook websocket."""
 import pathlib,tarfile,time,traceback
-root=pathlib.Path('/content/exp049')
+root=pathlib.Path('/content/finetune-quantization')
 while True:
     try:
         tmp=root/'results.tar.gz.tmp'

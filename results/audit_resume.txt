@@ -1,4 +1,4 @@
-Experiment 049 resume audit
+Resume audit
 UTC: 2026-10-17T13:47Z
 
 Context: the GPU run had already completed at commit d1aa74b. This resume only

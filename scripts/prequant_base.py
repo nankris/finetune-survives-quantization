@@ -1,6 +1,6 @@
 """Prepare base GGUFs while GPU training runs; no model evaluation or GPU work."""
 import os,pathlib,json,subprocess,sys,time
-root=pathlib.Path('/content/exp049');os.chdir(root)
+root=pathlib.Path('/content/finetune-quantization');os.chdir(root)
 os.environ['OMP_NUM_THREADS']='4';os.environ['USE_TF']='0'
 def run(args):
     t=time.time();print('PREQUANT',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),args,flush=True);subprocess.run(args,check=True)

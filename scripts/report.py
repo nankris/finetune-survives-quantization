@@ -1,4 +1,4 @@
-"""Publish the report only after all 12,000 predictions are present."""
+"""Generate the report only after all 12,000 predictions are present."""
 import json,pathlib,hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[1];R=ROOT/'results';F=ROOT/'figures'
 a=json.loads((R/'analysis.json').read_text());ag=[x for x in a['summary'] if x['task']=='ag'];gsm=[x for x in a['summary'] if x['task']=='gsm'];q4=next(x for x in ag if x['precision']=='Q4_K_M');res=json.loads((R/'resources.json').read_text());train=json.loads((R/'training.json').read_text());paths=json.loads((R/'paths.json').read_text());timing=json.loads((R/'timing.json').read_text())
@@ -12,7 +12,7 @@ def timing_line(t):
     return f"Timing: estimated {t['estimated_minutes']} min vs actual {t['actual_minutes']} min (setup {s['setup']}, GPU run {s['gpu_run']}, eval {s['eval']} overlapping the GPU run, writeup {s['writeup']}); {t['gpu']}; {t['cu_used']:.2f} CU. Reconstructed post hoc from session logs; timing.json was omitted before the run."
 text=f'''# At Q4, my fine-tune kept {q4['retention']:.0f}% of its gain
 
-**Experiment 049 · Tech in General · Verdict: {a['overall_verdict']} for the full preregistered hypothesis.**
+**Tech in General · Verdict: {a['overall_verdict']} for the full preregistered hypothesis.**
 
 The headline estimate is **{q4['retention']:.0f}%** retained at Q4_K_M, with a paired-bootstrap 95% confidence interval of {ci(q4['retention_ci'])}%.
 '''

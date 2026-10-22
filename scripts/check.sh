@@ -1,7 +1,7 @@
 #!/bin/bash
 source /workspace/tools/setup.sh
-cd /workspace/work/tig/049-finetune-survives-quantization
-timeout -k 5s 40s colab exec -s b6-049 --timeout 25 -f scripts/status.py > results/latest_status.txt 2>&1
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+timeout -k 5s 40s colab exec -s finetune-quantization --timeout 25 -f scripts/status.py > results/latest_status.txt 2>&1
 check_status=$?
 if [ "$check_status" -eq 0 ]; then
   cat results/latest_status.txt
