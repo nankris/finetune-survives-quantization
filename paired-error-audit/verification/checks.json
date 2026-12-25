@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "source_files": 20,
+  "prediction_records": 12000,
+  "deterministic_summary_match": true,
+  "independent_transition_and_parser_checks": true,
+  "reproduction_seconds": 2.2958575709999423,
+  "reproduction_peak_rss_mb": 67.91015625
+}

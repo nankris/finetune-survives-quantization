@@ -1,0 +1,6 @@
+{
+  "revision": "83f9389419ef93117d1444f87adfcd9f03ec0509",
+  "used_for_pending_replication": true,
+  "requirements/requirements-convert_hf_to_gguf.txt": "-r ./requirements-convert_legacy_llama.txt\n--extra-index-url https://download.pytorch.org/whl/cpu\n\n## Embedding Gemma requires PyTorch 2.6.0 or later, bumped to 2.11.0 for compatibility\ntorch==2.11.0\n",
+  "requirements/requirements-convert_legacy_llama.txt": "numpy~=2.2.6\nsentencepiece>=0.1.98,<0.3.0\n\ntransformers==4.57.6\n\ngguf>=0.1.0\nprotobuf>=4.21.0,<5.0.0\n"
+}

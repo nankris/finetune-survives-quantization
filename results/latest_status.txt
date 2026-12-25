@@ -1,5 +1,5 @@
 ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
-│ /workspace/tools/uv-tools/google-colab-cli/lib/python3.12/site-packages/cola │
+│ <python-env>/uv-tools/google-colab-cli/lib/python3.12/site-packages/cola │
 │ b_cli/commands/execution.py:227 in exec_command                              │
 │                                                                              │
 │   224 │   │   │   )                                                          │
@@ -10,7 +10,7 @@
 │   229 │   try:                                                               │
 │   230 │   │   is_nb = file and file.endswith(".ipynb")                       │
 │                                                                              │
-│ /workspace/tools/uv-tools/google-colab-cli/lib/python3.12/site-packages/cola │
+│ <python-env>/uv-tools/google-colab-cli/lib/python3.12/site-packages/cola │
 │ b_cli/commands/execution.py:217 in exec_command                              │
 │                                                                              │
 │   214 │   )                                                                  │
@@ -23,7 +23,7 @@
 │   219 │   │   )                                                              │
 │   220 │   except Exception as e:                                             │
 │                                                                              │
-│ /workspace/tools/uv-tools/google-colab-cli/lib/python3.12/site-packages/cola │
+│ <python-env>/uv-tools/google-colab-cli/lib/python3.12/site-packages/cola │
 │ b_cli/runtime.py:243 in execute_code                                         │
 │                                                                              │
 │   240 │   │   │   # execute_interactive returns the raw reply message        │
@@ -35,7 +35,7 @@
 │   245 │   │   │   │   return []                                              │
 │   246 │   │   │   outputs = reply.get("outputs", [])                         │
 │                                                                              │
-│ /workspace/tools/uv-tools/google-colab-cli/lib/python3.12/site-packages/jupy │
+│ <python-env>/uv-tools/google-colab-cli/lib/python3.12/site-packages/jupy │
 │ ter_kernel_client/client.py:287 in execute                                   │
 │                                                                              │
 │   284 │   │   """                                                            │
@@ -46,7 +46,7 @@
 │   289 │   │   │   silent=silent,                                             │
 │   290 │   │   │   store_history=store_history,                               │
 │                                                                              │
-│ /workspace/tools/uv-tools/google-colab-cli/lib/python3.12/site-packages/jupy │
+│ <python-env>/uv-tools/google-colab-cli/lib/python3.12/site-packages/jupy │
 │ ter_kernel_client/wsclient.py:1073 in execute_interactive                    │
 │                                                                              │
 │   1070 │   │   │   # wait for output and redisplay it                        │

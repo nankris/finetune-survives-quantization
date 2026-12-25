@@ -1,0 +1,13 @@
+{
+  "revision": "4762ad7316dcdec20016ab5985fb46a27902204d",
+  "requirements/requirements-convert_hf_to_gguf.txt": "-r ./requirements-convert_legacy_llama.txt\n--extra-index-url https://download.pytorch.org/whl/cpu\ntorch~=2.2.1; platform_machine != \"s390x\"\n\n# torch s390x packages can only be found from nightly builds\n--extra-index-url https://download.pytorch.org/whl/nightly\ntorch>=0.0.0.dev0; platform_machine == \"s390x\"\n",
+  "requirements/requirements-convert_legacy_llama.txt": "numpy~=1.26.4\nsentencepiece~=0.2.0\ntransformers>=4.45.1,<5.0.0\ngguf>=0.1.0\nprotobuf>=4.21.0,<5.0.0\n",
+  "convert_hf_to_gguf.py": {
+    "qwen3_supported": true,
+    "stop_type_present": false
+  },
+  "tools/server/server.cpp": {
+    "qwen3_supported": false,
+    "stop_type_present": true
+  }
+}

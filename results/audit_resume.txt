@@ -7,13 +7,13 @@ the saved predictions, re-ran analysis/report, checked figures, and committed.
 No training, evaluation, quantization or GPU work was repeated.
 
 Colab session state
-- `colab sessions` lists only b6-095 (an unrelated experiment). Session b6-049 is
+- `colab sessions` lists only b6-095 (an unrelated experiment). Session <session> is
   not present, consistent with results/colab_stop.txt and stopped_utc.txt
   (2026-10-17T13:38:04Z). No session was launched, resumed or stopped here.
 - b6-095 was not touched.
 
 Validation
-$ /workspace/tools/mlenv/bin/python scripts/validate_results.py
+$ <python-env>/bin/python scripts/validate_results.py
 Validated 12000 predictions across all 20 evaluation cells. Exact train/test article overlaps: 0
 (exit 0)
 
@@ -33,5 +33,5 @@ Timing provenance
   = 4.16 CU (NVIDIA L4).
 
 Report regeneration
-$ /workspace/tools/mlenv/bin/python scripts/report.py
+$ <python-env>/bin/python scripts/report.py
 Wrote report, evidence excerpt and SHA256 manifest. (exit 0)

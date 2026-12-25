@@ -24,7 +24,7 @@ Sat Oct 17 10:57:12 2026
 
 ### resources.json
 {
-  "session": "b6-049",
+  "session": "<session>",
   "gpu": "NVIDIA L4",
   "vram_mib": 23034,
   "provisioned_utc_approx": "2026-10-17T10:56:00Z",
@@ -39,7 +39,7 @@ Sat Oct 17 10:57:12 2026
 }
 
 ### colab_stop.txt
-[colab] Stopping session 'b6-049'...
+[colab] Stopping session '<session>'...
 [colab] Session terminated.
 
 
@@ -58,7 +58,7 @@ Sat Oct 17 10:57:12 2026
 {"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "base", "Q3_K_M"], "seconds": 293.9636378288269, "end": 1792241458.2832186}
 {"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "ft", "BF16"], "seconds": 634.6528322696686, "end": 1792242092.9361923}
 {"stage": ["flock", "hf.lock", "/usr/bin/python3", "worker.py", "hf", "ft", "NF4"], "seconds": 730.6403617858887, "end": 1792242823.576687}
-{"stage": ["/usr/bin/python3", "llama.cpp/convert_hf_to_gguf.py", "/content/exp049/merged", "--outfile", "ft.bf16.gguf.tmp", "--outtype", "bf16"], "seconds": 100.29222583770752, "end": 1792242923.873908}
+{"stage": ["/usr/bin/python3", "llama.cpp/convert_hf_to_gguf.py", "<workdir>/merged", "--outfile", "ft.bf16.gguf.tmp", "--outtype", "bf16"], "seconds": 100.29222583770752, "end": 1792242923.873908}
 {"stage": ["llama.cpp/build/bin/llama-quantize", "ft.bf16.gguf", "ft.Q8_0.gguf.tmp", "Q8_0"], "seconds": 75.15170860290527, "end": 1792242999.0258176}
 {"stage": ["flock", "gguf.lock", "/usr/bin/python3", "worker.py", "gguf", "ft", "Q8_0"], "seconds": 384.1687421798706, "end": 1792243383.1947198}
 {"stage": ["llama.cpp/build/bin/llama-quantize", "ft.bf16.gguf", "ft.Q4_K_M.gguf.tmp", "Q4_K_M"], "seconds": 167.1395354270935, "end": 1792243550.334436}
@@ -815,7 +815,7 @@ EVAL ft NF4 gsm 160/200 seconds=43.405
 EVAL ft NF4 gsm 176/200 seconds=44.149
 EVAL ft NF4 gsm 192/200 seconds=42.809
 EVAL ft NF4 gsm 200/200 seconds=35.935
-2026-10-17T13:13:43Z STAGE ['/usr/bin/python3', 'llama.cpp/convert_hf_to_gguf.py', '/content/exp049/merged', '--outfile', 'ft.bf16.gguf.tmp', '--outtype', 'bf16']
+2026-10-17T13:13:43Z STAGE ['/usr/bin/python3', 'llama.cpp/convert_hf_to_gguf.py', '<workdir>/merged', '--outfile', 'ft.bf16.gguf.tmp', '--outtype', 'bf16']
 2026-10-17T13:15:23Z STAGE ['llama.cpp/build/bin/llama-quantize', 'ft.bf16.gguf', 'ft.Q8_0.gguf.tmp', 'Q8_0']
 2026-10-17T13:16:39Z STAGE ['flock', 'gguf.lock', '/usr/bin/python3', 'worker.py', 'gguf', 'ft', 'Q8_0']
 EVAL ft Q8_0 ag 32/1000 seconds=2.676
@@ -943,8 +943,8 @@ EVAL ft Q3_K_M gsm 200/200 seconds=7.077
 ### resume_stop_excerpt.txt
 Resume audit terminal excerpts, 2026-10-17 UTC
 
-$ colab stop -s b6-049
-[colab] Stopping session 'b6-049'...
+$ colab stop -s <session>
+[colab] Stopping session '<session>'...
 [colab] Session terminated.
 
 $ colab usage
@@ -958,8 +958,8 @@ $ colab sessions
 Only unrelated b6-095 remains; no action was taken on it.
 Account balance is shared and is not used to estimate experiment-specific CU.
 
-$ /workspace/tools/mlenv/bin/python scripts/validate_results.py
+$ <python-env>/bin/python scripts/validate_results.py
 Validated 12000 predictions across all 20 evaluation cells. Exact train/test article overlaps: 0
 
-$ /workspace/tools/mlenv/bin/python scripts/analyze.py
+$ <python-env>/bin/python scripts/analyze.py
 Overall verdict: DISPROVEN. Analysis reproduced original saved statistics exactly.

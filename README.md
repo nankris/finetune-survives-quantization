@@ -42,3 +42,7 @@ Timing: estimated 210 min vs actual 172 min (setup 12, GPU run 162, eval 85 over
 Regenerate locally: `python scripts/validate_results.py`, then `scripts/analyze.py`, then `scripts/report.py` with the same interpreter. No GPU is needed for analysis. All long GPU work was detached on the Colab VM, and survived control-channel disconnections.
 
 Resume audit on 17 October: all 12,000 existing predictions were independently revalidated and the 10,000-draw bootstrap analysis reproduced exactly. The original protocol was verified in initial commit `1499002`. A duplicate L4 setup session was mistakenly provisioned before the completed local artifacts were discovered, then terminated; no model measurements were repeated. This added approximately 0.04–0.13 CU, giving approximately 4.20–4.29 CU including overhead. The 172-minute timing and 4.16-CU estimate above describe the original measured run. See `results/resume_audit_20261017.json`; the original protocol and predictions are preserved.
+
+## Follow-up evidence
+
+The [paired error audit](paired-error-audit/README.md) adds parser ablations, broken/repaired-answer counts, paired change intervals and output-length sensitivity using the original saved generations. The [frozen plan](PLAN.md) distinguishes these post-hoc analyses from a [pending same-runtime banking replication](colab/README.md). No new GPU measurements are claimed. [Issue notes](issues-found/README.md) record confounds and implementation fixes.

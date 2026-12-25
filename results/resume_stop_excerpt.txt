@@ -1,7 +1,7 @@
 Resume audit terminal excerpts, 2026-10-17 UTC
 
-$ colab stop -s b6-049
-[colab] Stopping session 'b6-049'...
+$ colab stop -s <session>
+[colab] Stopping session '<session>'...
 [colab] Session terminated.
 
 $ colab usage
@@ -15,8 +15,8 @@ $ colab sessions
 Only unrelated b6-095 remains; no action was taken on it.
 Account balance is shared and is not used to estimate experiment-specific CU.
 
-$ /workspace/tools/mlenv/bin/python scripts/validate_results.py
+$ <python-env>/bin/python scripts/validate_results.py
 Validated 12000 predictions across all 20 evaluation cells. Exact train/test article overlaps: 0
 
-$ /workspace/tools/mlenv/bin/python scripts/analyze.py
+$ <python-env>/bin/python scripts/analyze.py
 Overall verdict: DISPROVEN. Analysis reproduced original saved statistics exactly.

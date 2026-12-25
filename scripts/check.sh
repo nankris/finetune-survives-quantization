@@ -1,5 +1,5 @@
 #!/bin/bash
-source /workspace/tools/setup.sh
+source "${SETUP_SH:-$HOME/tools/setup.sh}"  # optional local environment setup
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 timeout -k 5s 40s colab exec -s finetune-quantization --timeout 25 -f scripts/status.py > results/latest_status.txt 2>&1
 check_status=$?

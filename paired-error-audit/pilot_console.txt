@@ -1,0 +1,403 @@
+{
+  "ag": [
+    {
+      "kind": "base",
+      "precision": "BF16",
+      "n": 40,
+      "correct": 28,
+      "accuracy_pct": 70.0,
+      "delta_pp": 0.0,
+      "delta_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "margin_1pp": "supported",
+      "broken": 0,
+      "repaired": 0,
+      "prediction_flips": 0,
+      "strict_invalid": 0,
+      "strict_correct": 28,
+      "relaxed_correct": 28
+    },
+    {
+      "kind": "base",
+      "precision": "Q8_0",
+      "n": 40,
+      "correct": 28,
+      "accuracy_pct": 70.0,
+      "delta_pp": 0.0,
+      "delta_ci_pp": [
+        -7.5,
+        5.062500000000014
+      ],
+      "margin_1pp": "inconclusive",
+      "broken": 1,
+      "repaired": 1,
+      "prediction_flips": 3,
+      "strict_invalid": 0,
+      "strict_correct": 28,
+      "relaxed_correct": 28
+    },
+    {
+      "kind": "base",
+      "precision": "Q4_K_M",
+      "n": 40,
+      "correct": 26,
+      "accuracy_pct": 65.0,
+      "delta_pp": -5.0,
+      "delta_ci_pp": [
+        -12.562499999999998,
+        0.0
+      ],
+      "margin_1pp": "inconclusive",
+      "broken": 2,
+      "repaired": 0,
+      "prediction_flips": 3,
+      "strict_invalid": 0,
+      "strict_correct": 26,
+      "relaxed_correct": 26
+    },
+    {
+      "kind": "base",
+      "precision": "Q3_K_M",
+      "n": 40,
+      "correct": 29,
+      "accuracy_pct": 72.5,
+      "delta_pp": 2.5,
+      "delta_ci_pp": [
+        -5.0,
+        12.5
+      ],
+      "margin_1pp": "inconclusive",
+      "broken": 1,
+      "repaired": 2,
+      "prediction_flips": 4,
+      "strict_invalid": 0,
+      "strict_correct": 29,
+      "relaxed_correct": 29
+    },
+    {
+      "kind": "base",
+      "precision": "NF4",
+      "n": 40,
+      "correct": 25,
+      "accuracy_pct": 62.5,
+      "delta_pp": -7.5,
+      "delta_ci_pp": [
+        -20.0,
+        2.5
+      ],
+      "margin_1pp": "inconclusive",
+      "broken": 4,
+      "repaired": 1,
+      "prediction_flips": 5,
+      "strict_invalid": 0,
+      "strict_correct": 25,
+      "relaxed_correct": 25
+    },
+    {
+      "kind": "ft",
+      "precision": "BF16",
+      "n": 40,
+      "correct": 37,
+      "accuracy_pct": 92.5,
+      "delta_pp": 0.0,
+      "delta_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "margin_1pp": "supported",
+      "broken": 0,
+      "repaired": 0,
+      "prediction_flips": 0,
+      "strict_invalid": 0,
+      "strict_correct": 37,
+      "relaxed_correct": 37
+    },
+    {
+      "kind": "ft",
+      "precision": "Q8_0",
+      "n": 40,
+      "correct": 37,
+      "accuracy_pct": 92.5,
+      "delta_pp": 0.0,
+      "delta_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "margin_1pp": "supported",
+      "broken": 0,
+      "repaired": 0,
+      "prediction_flips": 0,
+      "strict_invalid": 0,
+      "strict_correct": 37,
+      "relaxed_correct": 37
+    },
+    {
+      "kind": "ft",
+      "precision": "Q4_K_M",
+      "n": 40,
+      "correct": 37,
+      "accuracy_pct": 92.5,
+      "delta_pp": 0.0,
+      "delta_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "margin_1pp": "supported",
+      "broken": 0,
+      "repaired": 0,
+      "prediction_flips": 0,
+      "strict_invalid": 0,
+      "strict_correct": 37,
+      "relaxed_correct": 37
+    },
+    {
+      "kind": "ft",
+      "precision": "Q3_K_M",
+      "n": 40,
+      "correct": 34,
+      "accuracy_pct": 85.0,
+      "delta_pp": -7.5,
+      "delta_ci_pp": [
+        -15.0,
+        0.0
+      ],
+      "margin_1pp": "inconclusive",
+      "broken": 3,
+      "repaired": 0,
+      "prediction_flips": 3,
+      "strict_invalid": 0,
+      "strict_correct": 34,
+      "relaxed_correct": 34
+    },
+    {
+      "kind": "ft",
+      "precision": "NF4",
+      "n": 40,
+      "correct": 35,
+      "accuracy_pct": 87.5,
+      "delta_pp": -5.0,
+      "delta_ci_pp": [
+        -12.5,
+        0.0
+      ],
+      "margin_1pp": "inconclusive",
+      "broken": 2,
+      "repaired": 0,
+      "prediction_flips": 2,
+      "strict_invalid": 0,
+      "strict_correct": 35,
+      "relaxed_correct": 35
+    }
+  ],
+  "difference_in_differences": [
+    {
+      "precision": "Q8_0",
+      "delta_pp": 0.0,
+      "ci_pp": [
+        -5.0,
+        7.5
+      ]
+    },
+    {
+      "precision": "Q4_K_M",
+      "delta_pp": 5.0,
+      "ci_pp": [
+        0.0,
+        12.5
+      ]
+    },
+    {
+      "precision": "Q3_K_M",
+      "delta_pp": -10.0,
+      "ci_pp": [
+        -22.5,
+        0.06250000000001421
+      ]
+    },
+    {
+      "precision": "NF4",
+      "delta_pp": 2.5,
+      "ci_pp": [
+        -10.062499999999998,
+        15.0
+      ]
+    }
+  ],
+  "math_sensitivity": [
+    {
+      "comparison": "FT minus base at BF16",
+      "n": 40,
+      "delta_pp": 12.5,
+      "common_nonboundary_n": 31,
+      "common_nonboundary_delta_pp": 0.0,
+      "common_nonboundary_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -12.5,
+        20.0
+      ],
+      "monotone_repair_bounds_pp": [
+        -10.0,
+        20.0
+      ]
+    },
+    {
+      "comparison": "FT minus base at Q8_0",
+      "n": 40,
+      "delta_pp": 10.0,
+      "common_nonboundary_n": 31,
+      "common_nonboundary_delta_pp": 0.0,
+      "common_nonboundary_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -10.0,
+        22.5
+      ],
+      "monotone_repair_bounds_pp": [
+        -7.5,
+        20.0
+      ]
+    },
+    {
+      "comparison": "FT minus base at Q4_K_M",
+      "n": 40,
+      "delta_pp": 5.0,
+      "common_nonboundary_n": 30,
+      "common_nonboundary_delta_pp": 0.0,
+      "common_nonboundary_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -17.5,
+        22.5
+      ],
+      "monotone_repair_bounds_pp": [
+        -12.5,
+        15.0
+      ]
+    },
+    {
+      "comparison": "FT minus base at Q3_K_M",
+      "n": 40,
+      "delta_pp": 0.0,
+      "common_nonboundary_n": 33,
+      "common_nonboundary_delta_pp": 0.0,
+      "common_nonboundary_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -12.5,
+        12.5
+      ],
+      "monotone_repair_bounds_pp": [
+        -12.5,
+        12.5
+      ]
+    },
+    {
+      "comparison": "FT minus base at NF4",
+      "n": 40,
+      "delta_pp": 5.0,
+      "common_nonboundary_n": 29,
+      "common_nonboundary_delta_pp": 0.0,
+      "common_nonboundary_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -15.0,
+        25.0
+      ],
+      "monotone_repair_bounds_pp": [
+        -15.0,
+        17.5
+      ]
+    },
+    {
+      "comparison": "FT Q8_0 minus BF16",
+      "n": 40,
+      "delta_pp": 0.0,
+      "common_nonboundary_n": 35,
+      "common_nonboundary_delta_pp": 0.0,
+      "common_nonboundary_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -10.0,
+        12.5
+      ],
+      "monotone_repair_bounds_pp": [
+        -7.5,
+        10.0
+      ]
+    },
+    {
+      "comparison": "FT Q4_K_M minus BF16",
+      "n": 40,
+      "delta_pp": -2.5,
+      "common_nonboundary_n": 34,
+      "common_nonboundary_delta_pp": -2.941176470588235,
+      "common_nonboundary_ci_pp": [
+        -8.823529411764707,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -15.0,
+        10.0
+      ],
+      "monotone_repair_bounds_pp": [
+        -10.0,
+        7.5
+      ]
+    },
+    {
+      "comparison": "FT Q3_K_M minus BF16",
+      "n": 40,
+      "delta_pp": -10.0,
+      "common_nonboundary_n": 33,
+      "common_nonboundary_delta_pp": -3.0303030303030303,
+      "common_nonboundary_ci_pp": [
+        -9.090909090909092,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -17.5,
+        5.0
+      ],
+      "monotone_repair_bounds_pp": [
+        -17.5,
+        2.5
+      ]
+    },
+    {
+      "comparison": "FT NF4 minus BF16",
+      "n": 40,
+      "delta_pp": -5.0,
+      "common_nonboundary_n": 35,
+      "common_nonboundary_delta_pp": -2.857142857142857,
+      "common_nonboundary_ci_pp": [
+        -8.571428571428571,
+        0.0
+      ],
+      "arbitrary_boundary_bounds_pp": [
+        -12.5,
+        10.0
+      ],
+      "monotone_repair_bounds_pp": [
+        -12.5,
+        7.5
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.10280350799985172,
+  "peak_rss_mb": 42.2734375
+}

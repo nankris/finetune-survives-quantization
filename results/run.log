@@ -60,7 +60,7 @@ CMAKE_BUILD_TYPE=Release
 -- Generating embedded license file for target: llama-app
 -- Configuring done (5.2s)
 -- Generating done (0.3s)
--- Build files have been written to: /content/exp049/llama.cpp/build
+-- Build files have been written to: <workdir>/llama.cpp/build
 [  1%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/hash.cpp.o
 [  1%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/xxhash/xxhash.c.o
 [  1%] Building CXX object vendor/cpp-httplib/CMakeFiles/cpp-httplib.dir/httplib.cpp.o
@@ -86,7 +86,7 @@ CMAKE_BUILD_TYPE=Release
 [  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
 [  4%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
 [  4%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
--- UI: gzip compression applied (/content/exp049/llama.cpp/build/tools/ui/ui-gzip/_gzip)
+-- UI: gzip compression applied (<workdir>/llama.cpp/build/tools/ui/ui-gzip/_gzip)
 -- UI: embedded 70 assets
 [  4%] Built target llama-ui-assets
 [  4%] Building CXX object tools/ui/CMakeFiles/llama-ui.dir/ui.cpp.o
@@ -862,7 +862,7 @@ EVAL base Q3_K_M gsm 160/200 seconds=30.709
 EVAL base Q3_K_M gsm 192/200 seconds=27.791
 EVAL base Q3_K_M gsm 200/200 seconds=10.927
 2026-10-17T12:50:58Z STAGE ['flock', 'hf.lock', '/usr/bin/python3', 'worker.py', 'hf', 'ft', 'BF16']
-The tokenizer you are loading from '/content/exp049/merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from '<workdir>/merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
 `torch_dtype` is deprecated! Use `dtype` instead!
 Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:12<00:48, 12.07s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:24<00:36, 12.15s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:36<00:24, 12.02s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:45<00:11, 11.09s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:49<00:00,  8.44s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:49<00:00,  9.91s/it]
 The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
@@ -1017,7 +1017,7 @@ EVAL ft BF16 gsm 184/200 seconds=22.194
 EVAL ft BF16 gsm 192/200 seconds=19.208
 EVAL ft BF16 gsm 200/200 seconds=19.253
 2026-10-17T13:01:32Z STAGE ['flock', 'hf.lock', '/usr/bin/python3', 'worker.py', 'hf', 'ft', 'NF4']
-The tokenizer you are loading from '/content/exp049/merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from '<workdir>/merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
 `torch_dtype` is deprecated! Use `dtype` instead!
 Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:212: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
   torch._check_is_size(blocksize)
@@ -1101,7 +1101,7 @@ EVAL ft NF4 gsm 160/200 seconds=43.405
 EVAL ft NF4 gsm 176/200 seconds=44.149
 EVAL ft NF4 gsm 192/200 seconds=42.809
 EVAL ft NF4 gsm 200/200 seconds=35.935
-2026-10-17T13:13:43Z STAGE ['/usr/bin/python3', 'llama.cpp/convert_hf_to_gguf.py', '/content/exp049/merged', '--outfile', 'ft.bf16.gguf.tmp', '--outtype', 'bf16']
+2026-10-17T13:13:43Z STAGE ['/usr/bin/python3', 'llama.cpp/convert_hf_to_gguf.py', '<workdir>/merged', '--outfile', 'ft.bf16.gguf.tmp', '--outtype', 'bf16']
 INFO:hf-to-gguf:Loading model: merged
 INFO:hf-to-gguf:Model architecture: Qwen3ForCausalLM
 INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
@@ -1524,7 +1524,7 @@ INFO:hf-to-gguf:gguf: file type = 32
 INFO:hf-to-gguf:Set model quantization version
 INFO:hf-to-gguf:Set model tokenizer
 INFO:numexpr.utils:NumExpr defaulting to 12 threads.
-The tokenizer you are loading from '/content/exp049/merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from '<workdir>/merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
 INFO:gguf.vocab:Adding 151387 merge(s).
 INFO:gguf.vocab:Setting special token type eos to 151645
 INFO:gguf.vocab:Setting special token type pad to 151643

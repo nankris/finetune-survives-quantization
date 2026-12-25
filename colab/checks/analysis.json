@@ -1,0 +1,10 @@
+{
+  "synthetic_only": true,
+  "zero_effect_bootstrap": "passed",
+  "missing_guard_label": "passed",
+  "incomplete_arm_rejected": true,
+  "mismatched_gold_rejected": true,
+  "python_syntax": "passed",
+  "seconds": 2.2328171949993703,
+  "gpu_execution": "not performed"
+}
